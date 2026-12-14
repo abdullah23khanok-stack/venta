@@ -1,0 +1,4006 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VENTA — Quiet Luxury Showcase · Pakistan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F8F5EE;
+      --bg-surface: #FAF8F5;
+      --bg-elevated: #FFFFFF;
+      --bg-dark: #141210;
+      --bg-dark-card: #1C1916;
+      --ink: #111111;
+      --ink-muted: #5C574F;
+      --ink-subtle: #8A8277;
+      --gold: #C4A464;
+      --gold-deep: #9C7D3E;
+      --gold-light: #E6D3A3;
+      --border: rgba(17, 17, 17, 0.08);
+      --border-strong: rgba(17, 17, 17, 0.14);
+      --border-dark: rgba(248, 245, 238, 0.12);
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-pill: 999px;
+      --shadow-card: 0 10px 30px rgba(20, 18, 16, 0.04);
+      --shadow-elevated: 0 20px 50px rgba(20, 18, 16, 0.08);
+      --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 120px;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-color: var(--bg);
+      line-height: 1.6;
+    }
+
+    /* Animated Isometric Cube & Orbit Emblem */
+    .vm-wrap {
+      --vm-size: min(62vw, clamp(130px, 26vh, 230px));
+      --vm-line: #a8832f;
+      --vm-bead: #c9a227;
+      --vm-glow: rgba(201, 162, 39, 0.55);
+      width: var(--vm-size);
+      height: var(--vm-size);
+      margin: 0 auto 20px;
+      flex: none;
+      align-self: center;
+      position: relative;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    @supports (height: 1svh) {
+      .vm-wrap {
+        --vm-size: min(62vw, clamp(130px, 26svh, 230px));
+      }
+    }
+    .vm-wrap.vm-ready {
+      opacity: 1;
+    }
+    .vm-wrap.vm-on-dark {
+      --vm-line: #c9a85c;
+      --vm-bead: #f3dc9a;
+      --vm-glow: rgba(243, 220, 154, 0.85);
+    }
+    .vm-svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .vm-line, .vm-edge, .vm-orbit {
+      stroke: var(--vm-line);
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .vm-line {
+      stroke-width: 1.5;
+    }
+    .vm-edge {
+      stroke-width: 1.2;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      transition: stroke-dashoffset 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--vm-d, 0s);
+    }
+    .vm-orbit {
+      stroke-width: 1;
+      opacity: 0.7;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      transition: stroke-dashoffset 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s;
+    }
+    .vm-bead {
+      fill: var(--vm-bead);
+      opacity: 0;
+      transition: opacity 0.8s ease 0.6s;
+      filter: drop-shadow(0 0 4px var(--vm-glow));
+    }
+    .vm-done .vm-edge, .vm-done .vm-orbit {
+      stroke-dashoffset: 0;
+    }
+    .vm-done .vm-bead {
+      opacity: 1;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .vm-wrap, .vm-edge, .vm-orbit, .vm-bead {
+        transition: none;
+      }
+    }
+
+    /* Sticky Top Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(248, 245, 238, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      min-height: 96px;
+      height: auto;
+      display: flex;
+      align-items: center;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+
+    .menu-trigger,
+    .drawer-trigger {
+      width: 54px;
+      height: 54px;
+      flex-shrink: 0;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--ink);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .menu-trigger:hover,
+    .drawer-trigger:hover {
+      border-color: var(--gold-deep);
+    }
+
+    .menu-trigger svg {
+      width: 22px;
+      height: 22px;
+      display: block;
+    }
+
+    .drawer-trigger span {
+      display: block;
+      width: 22px;
+      height: 2.2px;
+      background: var(--ink);
+      border-radius: 2px;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .brand-logo-img {
+      width: 50px;
+      height: 50px;
+      border-radius: 11px;
+      object-fit: cover;
+      background: #090807;
+      border: 1px solid rgba(156, 125, 62, 0.38);
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .brand-logo-img.drawer-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+    }
+
+    .brand-logo-img.footer-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      margin: 0 auto 8px;
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-display);
+      font-size: 23px;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      display: none;
+    }
+
+    @media (min-width: 820px) {
+      .brand-sub {
+        display: inline;
+      }
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--gold-deep);
+      color: var(--gold-deep);
+    }
+
+    .header-saved-btn {
+      height: 52px;
+      min-height: 52px;
+      padding: 0 22px;
+      gap: 6px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .header-saved-count {
+      display: inline;
+      white-space: nowrap;
+    }
+
+    .btn-primary,
+    .header-reserve-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 52px;
+      min-height: 52px;
+      padding: 0 22px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: all 0.25s var(--transition-smooth);
+      text-decoration: none;
+    }
+
+    .btn-primary:hover,
+    .header-reserve-btn:hover {
+      background: #26231F;
+      border-color: #26231F;
+      transform: translateY(-1px);
+    }
+
+    /* Mobile Header Sizing (88px bar, 50px menu, 44px logo, 19px wordmark, 48px bold pills) */
+    @media (max-width: 640px) {
+      html {
+        scroll-padding-top: 92px;
+      }
+
+      .site-header {
+        min-height: 88px;
+        height: auto;
+      }
+
+      .header-inner {
+        padding: 18px 10px;
+        gap: 6px;
+      }
+
+      .header-left {
+        gap: 6px;
+      }
+
+      .menu-trigger,
+      .drawer-trigger {
+        width: 50px;
+        height: 50px;
+        gap: 5.5px;
+        border-radius: var(--radius-sm);
+      }
+
+      .menu-trigger svg {
+        width: 22px;
+        height: 22px;
+      }
+
+      .drawer-trigger span {
+        width: 22px;
+        height: 2.2px;
+      }
+
+      .brand-logo {
+        gap: 6px;
+      }
+
+      .brand-logo-img {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+      }
+
+      .brand-wordmark {
+        font-size: 19px;
+        letter-spacing: 0.24em;
+        margin-right: -0.24em;
+      }
+
+      .header-right {
+        gap: 6px;
+      }
+
+      .header-saved-btn {
+        height: 48px;
+        min-height: 48px;
+        padding: 0 14px;
+        gap: 4px;
+        font-size: 13.5px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+
+      .header-right .btn-primary,
+      .header-reserve-btn {
+        height: 48px;
+        min-height: 48px;
+        padding: 0 14px;
+        font-size: 13.5px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+    }
+
+    @media (max-width: 405px) {
+      .header-inner {
+        padding: 18px 6px;
+        gap: 4px;
+      }
+
+      .header-left {
+        gap: 4px;
+      }
+
+      .menu-trigger,
+      .drawer-trigger {
+        width: 46px;
+        height: 46px;
+      }
+
+      .menu-trigger svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .drawer-trigger span {
+        width: 20px;
+      }
+
+      .brand-logo {
+        gap: 4px;
+      }
+
+      .brand-logo-img {
+        width: 40px;
+        height: 40px;
+        border-radius: 9px;
+      }
+
+      .brand-wordmark {
+        font-size: 17px;
+        letter-spacing: 0.14em;
+        margin-right: -0.14em;
+      }
+
+      .header-right {
+        gap: 4px;
+      }
+
+      .header-saved-btn {
+        height: 48px;
+        min-height: 48px;
+        padding: 0 10px;
+        font-size: 12.5px;
+      }
+
+      .header-right .btn-primary,
+      .header-reserve-btn {
+        height: 48px;
+        min-height: 48px;
+        padding: 0 10px;
+        font-size: 12.5px;
+      }
+    }
+
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--gold);
+      background: var(--gold);
+      color: #141210;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 0.25s var(--transition-smooth);
+      text-decoration: none;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-light);
+      border-color: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    /* Slide-Out Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(20, 18, 16, 0.45);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .nav-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 70;
+      width: min(370px, 88vw);
+      background: var(--bg);
+      border-right: 1px solid var(--border-strong);
+      transform: translateX(-100%);
+      transition: transform 0.36s var(--transition-smooth);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    .nav-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .drawer-close {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--ink);
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .drawer-promo {
+      background: var(--bg-dark);
+      color: var(--bg);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 22px;
+      border: 1px solid var(--border-dark);
+    }
+
+    .drawer-promo-kicker {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .drawer-promo-title {
+      font-family: var(--font-display);
+      font-size: 21px;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .drawer-promo-desc {
+      font-size: 12px;
+      color: rgba(248, 245, 238, 0.72);
+      margin-bottom: 14px;
+    }
+
+    .drawer-section-label {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--ink-subtle);
+      margin-bottom: 10px;
+    }
+
+    .drawer-wing-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 22px;
+    }
+
+    .drawer-wing-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .drawer-wing-btn:hover,
+    .drawer-wing-btn.active {
+      background: var(--bg-elevated);
+      border-color: var(--border-strong);
+    }
+
+    .drawer-wing-btn.active .wing-pill {
+      background: var(--gold);
+      color: var(--bg-dark);
+    }
+
+    .wing-pill {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(17, 17, 17, 0.06);
+      color: var(--ink-muted);
+    }
+
+    .drawer-util-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+
+    .drawer-util-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .drawer-util-btn:hover {
+      background: rgba(17, 17, 17, 0.04);
+      color: var(--ink);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 58px 20px 36px;
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .edition-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 24px;
+    }
+
+    .edition-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold-deep);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 6vw, 60px);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(15px, 2vw, 17px);
+      color: var(--ink-muted);
+      max-width: 620px;
+      margin: 0 auto 28px;
+      line-height: 1.65;
+    }
+
+    .hero-standards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .hero-standard-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-standard-item span {
+      color: var(--gold-deep);
+      font-weight: 600;
+    }
+
+    /* Founder's Note */
+    .founder-section {
+      max-width: 780px;
+      margin: 12px auto 52px;
+      padding: 0 20px;
+    }
+
+    .founder-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 28px 28px 26px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+    }
+
+    .founder-kicker {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--gold-deep);
+      margin-bottom: 10px;
+    }
+
+    .founder-quote {
+      font-family: var(--font-display);
+      font-size: clamp(20px, 3vw, 25px);
+      font-style: italic;
+      line-height: 1.45;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .founder-sig {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* Section Headings */
+    .section-block {
+      padding: 44px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    @media (min-width: 768px) {
+      .section-header-row {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .section-kicker {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold-deep);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4vw, 38px);
+      font-weight: 500;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .section-desc {
+      font-size: 14px;
+      color: var(--ink-muted);
+      max-width: 600px;
+    }
+
+    /* Sovereign Pavilion Cards (Slot 00) */
+    .pavilion-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .pavilion-card {
+      background: var(--bg-dark);
+      color: var(--bg);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(196, 164, 100, 0.28);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr;
+      box-shadow: var(--shadow-elevated);
+    }
+
+    @media (min-width: 820px) {
+      .pavilion-card {
+        grid-template-columns: 320px 1fr;
+      }
+    }
+
+    /* Sovereign Pavilion 3D Stage */
+    .sov-stage {
+      background: radial-gradient(circle at 50% 42%, #29231C 0%, #141210 78%);
+      border-bottom: 1px solid var(--border-dark);
+      padding: 28px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 250px;
+      position: relative;
+      user-select: none;
+    }
+
+    @media (min-width: 820px) {
+      .sov-stage {
+        border-bottom: none;
+        border-right: 1px solid var(--border-dark);
+      }
+    }
+
+     .sov-orbit {
+      width: 164px;
+      height: 164px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 780px;
+    }
+
+    .sov-ring {
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      border: 1px dashed rgba(196, 164, 100, 0.28);
+      pointer-events: none;
+    }
+
+    .sov-rig {
+      width: 108px;
+      height: 108px;
+      position: relative;
+      transform-style: preserve-3d;
+      cursor: grab;
+      touch-action: none;
+      outline: none;
+    }
+
+    .sov-rig:active {
+      cursor: grabbing;
+    }
+
+    .sov-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 10px;
+      border: 1px solid rgba(196, 164, 100, 0.48);
+      background: linear-gradient(145deg, rgba(36, 31, 25, 0.96), rgba(20, 18, 16, 0.98));
+      box-shadow: inset 0 0 18px rgba(196, 164, 100, 0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      backface-visibility: visible;
+    }
+
+    .sov-face .f-num {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--gold-light);
+      letter-spacing: 0.06em;
+      line-height: 1;
+    }
+
+    .sov-face .f-lbl {
+      font-size: 9px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: rgba(248, 245, 238, 0.65);
+    }
+
+    .sov-front  { transform: rotateY(0deg) translateZ(54px); }
+    .sov-back   { transform: rotateY(180deg) translateZ(54px); }
+    .sov-right  { transform: rotateY(90deg) translateZ(54px); }
+    .sov-left   { transform: rotateY(-90deg) translateZ(54px); }
+    .sov-top    { transform: rotateX(90deg) translateZ(54px); }
+    .sov-bottom { transform: rotateX(-90deg) translateZ(54px); }
+
+    .sov-hud {
+      margin-top: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(248, 245, 238, 0.06);
+      border: 1px solid rgba(248, 245, 238, 0.1);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    .pavilion-body {
+      padding: 26px 26px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .pavilion-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .pavilion-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      background: rgba(196, 164, 100, 0.15);
+      border: 1px solid rgba(196, 164, 100, 0.4);
+      color: var(--gold-light);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .pavilion-price {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+    }
+
+    .pavilion-title {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3.5vw, 34px);
+      font-weight: 500;
+      line-height: 1.15;
+      color: var(--bg);
+      margin-bottom: 10px;
+    }
+
+    .pavilion-desc {
+      font-size: 14px;
+      color: rgba(248, 245, 238, 0.76);
+      line-height: 1.65;
+      max-width: 640px;
+    }
+
+    .pavilion-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-dark);
+      font-size: 12px;
+      color: rgba(248, 245, 238, 0.65);
+    }
+
+    .pavilion-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .btn-dark-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(248, 245, 238, 0.24);
+      background: transparent;
+      color: var(--bg);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-dark-ghost:hover {
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    /* Sleek Instagram Banner Above Offers */
+    .ig-banner-wrap {
+      margin-bottom: 28px;
+    }
+
+    .ig-banner {
+      background: linear-gradient(135deg, #191613 0%, #241F19 55%, #141210 100%);
+      border: 1px solid rgba(196, 164, 100, 0.42);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      box-shadow: var(--shadow-elevated);
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .ig-banner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 26px 32px;
+      }
+    }
+
+    .ig-banner-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .ig-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(196, 164, 100, 0.14);
+      border: 1px solid rgba(196, 164, 100, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--gold-light);
+    }
+
+    .ig-kicker {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .ig-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 500;
+      color: var(--bg);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .ig-desc {
+      font-size: 13px;
+      color: rgba(248, 245, 238, 0.74);
+      max-width: 520px;
+    }
+
+    /* Exhibition Tiers & Admission */
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 820px) {
+      .tiers-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .tier-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .tier-card.featured {
+      background: var(--bg-dark);
+      color: var(--bg);
+      border-color: rgba(196, 164, 100, 0.45);
+    }
+
+    .tier-kicker {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold-deep);
+      margin-bottom: 6px;
+    }
+
+    .tier-card.featured .tier-kicker {
+      color: var(--gold);
+    }
+
+    .tier-name {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .tier-price {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .tier-price span {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+
+    .tier-card.featured .tier-price span {
+      color: rgba(248, 245, 238, 0.65);
+    }
+
+    .tier-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .tier-card.featured .tier-list {
+      color: rgba(248, 245, 238, 0.78);
+    }
+
+    .tier-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .tier-list li::before {
+      content: "✦";
+      color: var(--gold-deep);
+      font-size: 11px;
+      margin-top: 2px;
+    }
+
+    .tier-card.featured .tier-list li::before {
+      color: var(--gold);
+    }
+
+    /* Refund Guarantee Banner */
+    .guarantee-banner {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--gold-deep);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .guarantee-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .guarantee-desc {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* Venta Curation Charter */
+    .charter-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .charter-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .charter-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 22px;
+    }
+
+    .charter-num {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--gold-deep);
+      margin-bottom: 6px;
+    }
+
+    .charter-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .charter-desc {
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    /* Wing View & Ordinary Slot Cards (Slots 01–99) */
+    .wing-nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 22px 0 12px;
+    }
+
+    .wing-header-banner {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 28px 26px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .slots-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .vs-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .vs-card.top-ten {
+      border-color: rgba(156, 125, 62, 0.42);
+    }
+
+    .vs-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .vs-tier-tag {
+      font-size: 10px;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(17, 17, 17, 0.05);
+      color: var(--ink-muted);
+    }
+
+    .vs-card.top-ten .vs-tier-tag {
+      background: rgba(196, 164, 100, 0.18);
+      color: var(--gold-deep);
+    }
+
+    /* 3D Cube Zone for Ordinary Slots */
+    .vs-cube-zone {
+      height: 240px;
+      background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #F3EFE6 100%);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .vs-scene {
+      width: 130px;
+      height: 130px;
+      perspective: 720px;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .vs-scene:active {
+      cursor: grabbing;
+    }
+
+    .vs-cube {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .vs-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      border: 1px solid rgba(156, 125, 62, 0.35);
+      background: linear-gradient(145deg, #FFFFFF 0%, #F6F2E9 100%);
+      box-shadow: inset 0 0 20px rgba(196, 164, 100, 0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      backface-visibility: visible;
+    }
+
+    .vs-card.top-ten .vs-face {
+      border-color: rgba(156, 125, 62, 0.65);
+      background: linear-gradient(145deg, #FFFDF9 0%, #EFE6D2 100%);
+    }
+
+    .vs-face-num {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .vs-face-sub {
+      font-size: 9px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold-deep);
+    }
+
+    .vs-fr { transform: rotateY(0deg) translateZ(65px); }
+    .vs-bk { transform: rotateY(180deg) translateZ(65px); }
+    .vs-rt { transform: rotateY(90deg) translateZ(65px); }
+    .vs-lf { transform: rotateY(-90deg) translateZ(65px); }
+    .vs-tp { transform: rotateX(90deg) translateZ(65px); }
+    .vs-bt { transform: rotateX(-90deg) translateZ(65px); }
+
+    .vs-card-body {
+      padding: 20px 22px 22px;
+    }
+
+    .vs-house-meta {
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-deep);
+      margin-bottom: 6px;
+    }
+
+    .vs-house-name {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .vs-house-desc {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+
+    .vs-card-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .vs-card-btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .vs-card-btn:hover {
+      background: #2A2622;
+    }
+
+    .vs-save-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--ink-muted);
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .vs-save-btn.saved {
+      border-color: var(--gold-deep);
+      background: rgba(196, 164, 100, 0.16);
+      color: var(--gold-deep);
+    }
+
+    /* Occupied Resident House Card (2D Static Showcase & Brand Identity) */
+    .vs-card.occupied-house {
+      border-color: rgba(156, 125, 62, 0.55);
+      box-shadow: 0 14px 36px rgba(20, 18, 16, 0.08);
+    }
+
+    .vs-card.occupied-house .vs-tier-tag {
+      background: #141210;
+      color: var(--gold-light);
+      border: 1px solid rgba(196, 164, 100, 0.45);
+    }
+
+    .vs-product-stage-2d {
+      width: 100%;
+      background: radial-gradient(circle at 50% 45%, #FBF9F4 0%, #EFE9DC 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .vs-product-frame-2d {
+      width: 100%;
+      max-width: 460px;
+      height: 300px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid rgba(156, 125, 62, 0.35);
+      background: #2C221B;
+      box-shadow: 0 10px 26px rgba(20, 18, 16, 0.12);
+      position: relative;
+    }
+
+    .vs-product-frame-2d img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transform: none !important;
+      animation: none !important;
+    }
+
+    /* Dual-Picture Showcase Grid for Wing 07 · Slot 01 */
+    .vs-product-dual-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      width: 100%;
+      max-width: 680px;
+    }
+
+    @media (min-width: 560px) {
+      .vs-product-dual-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .vs-product-dual-grid .vs-product-frame-2d {
+      max-width: none;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      background: #1C1916;
+      border: 1px solid rgba(156, 125, 62, 0.35);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .vs-product-dual-grid .vs-product-frame-2d img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Discreet Product Photo Picker Pill (Strictly for Occupied Resident Slots) */
+    .vs-photo-picker-btn {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(196, 164, 100, 0.65);
+      background: rgba(20, 18, 16, 0.86);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--gold-light);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .vs-photo-picker-btn:hover {
+      background: #141210;
+      border-color: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    .vs-brand-header-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .vs-brand-logo-wrap {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1.5px solid var(--gold);
+      background: #FAF6F0;
+      flex-shrink: 0;
+      position: relative;
+      box-shadow: 0 4px 14px rgba(20, 18, 16, 0.08);
+    }
+
+    .vs-brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 49%;
+      transform: scale(1.16);
+      display: block;
+    }
+
+    .vs-brand-bio {
+      font-size: 13.5px;
+      color: var(--ink);
+      line-height: 1.65;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .vs-desc-gap-divider {
+      height: 1px;
+      background: linear-gradient(90deg, rgba(156, 125, 62, 0.42), rgba(17, 17, 17, 0.08));
+      margin: 16px 0;
+    }
+
+    .vs-product-desc {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.68;
+      margin-bottom: 18px;
+    }
+
+    .vs-ig-standout-cta {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      overflow: hidden;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #191613 0%, #262019 55%, #141210 100%);
+      border: 1px solid rgba(196, 164, 100, 0.58);
+      color: var(--bg);
+      text-decoration: none;
+      box-shadow: 0 8px 22px rgba(20, 18, 16, 0.14);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    @media (min-width: 560px) {
+      .vs-ig-standout-cta {
+        flex-direction: row;
+        align-items: center;
+        padding: 14px 18px;
+      }
+    }
+
+    .vs-ig-standout-cta:hover {
+      transform: translateY(-1px);
+      border-color: var(--gold-light);
+      box-shadow: 0 12px 28px rgba(20, 18, 16, 0.2);
+    }
+
+    .vs-ig-cta-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .vs-ig-cta-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(196, 164, 100, 0.16);
+      border: 1px solid rgba(196, 164, 100, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+      flex-shrink: 0;
+    }
+
+    .vs-ig-cta-kicker {
+      font-size: 9.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      line-height: 1.25;
+      margin-bottom: 2px;
+    }
+
+    .vs-ig-cta-handle {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--bg);
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .vs-ig-cta-arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 13px;
+      border-radius: var(--radius-pill);
+      background: rgba(196, 164, 100, 0.16);
+      border: 1px solid rgba(196, 164, 100, 0.42);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--gold-light);
+      letter-spacing: 0.03em;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    @media (min-width: 560px) {
+      .vs-ig-cta-arrow {
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+    }
+
+    .expand-controls {
+      text-align: center;
+      margin-top: 32px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(20, 18, 16, 0.55);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-elevated);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .modal-kicker {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold-deep);
+      margin-bottom: 4px;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 500;
+      line-height: 1.15;
+    }
+
+    /* Dark-Luxury Privacy Policy Modal */
+    .modal-box.dark-luxury {
+      max-width: 640px;
+      background: linear-gradient(155deg, #191613 0%, #141210 100%);
+      border: 1px solid rgba(196, 164, 100, 0.38);
+      color: var(--bg);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+      padding: 30px 28px;
+    }
+
+    .modal-box.dark-luxury .modal-kicker {
+      color: var(--gold);
+    }
+
+    .modal-box.dark-luxury .modal-title {
+      color: var(--bg);
+    }
+
+    .modal-box.dark-luxury .drawer-close {
+      background: rgba(248, 245, 238, 0.06);
+      border-color: rgba(196, 164, 100, 0.35);
+      color: var(--gold-light);
+    }
+
+    .modal-box.dark-luxury .drawer-close:hover {
+      background: rgba(196, 164, 100, 0.18);
+      border-color: var(--gold);
+    }
+
+    .pp-effective {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      background: rgba(196, 164, 100, 0.12);
+      border: 1px solid rgba(196, 164, 100, 0.28);
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 16px;
+    }
+
+    .pp-intro {
+      font-size: 13.5px;
+      color: rgba(248, 245, 238, 0.8);
+      line-height: 1.68;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .pp-section {
+      margin-bottom: 18px;
+    }
+
+    .pp-section h4 {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+      letter-spacing: 0.01em;
+    }
+
+    .pp-section p,
+    .pp-section li {
+      font-size: 13px;
+      color: rgba(248, 245, 238, 0.76);
+      line-height: 1.65;
+    }
+
+    .pp-section ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 4px;
+    }
+
+    .pp-section li {
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .pp-section li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      top: 1px;
+      font-size: 9px;
+      color: var(--gold);
+    }
+
+    .pp-section strong {
+      color: var(--bg);
+      font-weight: 600;
+    }
+
+    .pp-section a {
+      color: var(--gold-light);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .pp-footer-actions {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-dark);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Clean Saved Pieces Shortlist Styling */
+    .saved-modal-box {
+      padding: 28px 26px;
+    }
+
+    .saved-modal-header {
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-strong);
+      margin-bottom: 18px;
+    }
+
+    .saved-modal-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .saved-count-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(196, 164, 100, 0.16);
+      border: 1px solid rgba(156, 125, 62, 0.35);
+      color: var(--gold-deep);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .saved-empty-state {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px 18px;
+      text-align: center;
+      line-height: 1.65;
+    }
+
+    .saved-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .saved-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .saved-item-name {
+      color: var(--ink);
+      font-weight: 500;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .saved-remove-btn {
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .saved-remove-btn:hover {
+      border-color: var(--gold-deep);
+      color: var(--ink);
+    }
+
+    .saved-footer-bar {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13px;
+    }
+
+    .form-textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 64px;
+      border-top: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      padding: 36px 20px 44px;
+      text-align: center;
+    }
+
+    .footer-brand {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .footer-meta {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      font-size: 12px;
+    }
+
+    .footer-links button,
+    .footer-links a {
+      background: none;
+      border: none;
+      color: var(--ink-muted);
+      cursor: pointer;
+      text-decoration: none;
+      font-family: var(--font-sans);
+      font-size: 12px;
+    }
+
+    .footer-links button:hover,
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+    .footer-credits {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.7;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STICKY TOP HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <button class="menu-trigger drawer-trigger" onclick="toggleDrawer(true)" aria-label="Open Exhibition Directory">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <a class="brand-logo" onclick="navigateTo('home')">
+          <img
+            class="brand-logo-img"
+            src="31462.png"
+            onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 80 80\'><rect width=\'80\' height=\'80\' rx=\'14\' fill=\'#0A0908\'/><path d=\'M22 20L36 52L50 20\' stroke=\'#D5B26E\' stroke-width=\'4.5\' fill=\'none\' stroke-linecap=\'round\' stroke-linejoin=\'round\'/><text x=\'40\' y=\'68\' text-anchor=\'middle\' font-family=\'Georgia, serif\' font-size=\'10\' letter-spacing=\'2.5\' fill=\'#E6D3A3\'>VENTA</text></svg>');"
+            alt="VENTA official brand logo"
+          />
+          <span class="brand-wordmark">VENTA</span>
+          <span class="brand-sub">Quiet Luxury Showcase</span>
+        </a>
+      </div>
+      <div class="header-right">
+        <button class="btn-ghost header-saved-btn" onclick="openSavedModal()">
+          <span>Saved</span>
+          <span class="header-saved-count">(<span id="saved-count">0</span>)</span>
+        </button>
+        <button class="btn-primary header-reserve-btn" onclick="openReserveModal()">
+          Reserve a Slot
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SLIDE-OUT DRAWER NAVIGATION -->
+  <div class="drawer-backdrop" id="drawer-backdrop" onclick="toggleDrawer(false)"></div>
+  <aside class="nav-drawer" id="nav-drawer" aria-label="Exhibition Wings Directory">
+    <div class="drawer-head">
+      <div style="display:inline-flex; align-items:center; gap:8px;">
+        <img
+          class="brand-logo-img drawer-mark"
+          src="31462.png"
+          onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 80 80\'><rect width=\'80\' height=\'80\' rx=\'14\' fill=\'#0A0908\'/><path d=\'M22 20L36 52L50 20\' stroke=\'#D5B26E\' stroke-width=\'4.5\' fill=\'none\' stroke-linecap=\'round\' stroke-linejoin=\'round\'/><text x=\'40\' y=\'68\' text-anchor=\'middle\' font-family=\'Georgia, serif\' font-size=\'10\' letter-spacing=\'2.5\' fill=\'#E6D3A3\'>VENTA</text></svg>');"
+          alt="VENTA logo"
+        />
+        <span class="brand-wordmark" style="font-size:20px;">VENTA</span>
+      </div>
+      <button class="drawer-close" onclick="toggleDrawer(false)" aria-label="Close Directory">&times;</button>
+    </div>
+
+    <div class="drawer-promo">
+      <div class="drawer-promo-kicker">Winter 2026 · Opening Edition</div>
+      <div class="drawer-promo-title">Fifteen Curated Wings. One Calm Architecture.</div>
+      <p class="drawer-promo-desc">
+        Explore 15 Sovereign Pavilions and 1,485 fixed architectural residences built for curated Pakistani houses.
+      </p>
+      <button class="btn-gold" style="width:100%;" onclick="toggleDrawer(false); openReserveModal();">
+        Apply for a Residence
+      </button>
+    </div>
+
+    <div class="drawer-section-label">Gallery Navigation</div>
+    <div class="drawer-wing-list" id="drawer-wing-list">
+      <button class="drawer-wing-btn active" id="nav-btn-home" onclick="navigateTo('home'); toggleDrawer(false);">
+        <span>Home / All Pavilions</span>
+        <span class="wing-pill">15 Wings</span>
+      </button>
+      <!-- Wing navigation buttons populated by JS -->
+    </div>
+
+    <div class="drawer-section-label">Curatorial Utilities</div>
+    <div class="drawer-util-list">
+      <button class="drawer-util-btn" onclick="toggleDrawer(false); openSavedModal();">
+        <span>Saved Pieces Shortlist</span>
+        <span id="drawer-saved-count">0</span>
+      </button>
+      <button class="drawer-util-btn" onclick="toggleDrawer(false); navigateTo('home', 'charter-section');">
+        <span>Venta Curation Charter</span>
+        <span>&rarr;</span>
+      </button>
+      <button class="drawer-util-btn" onclick="toggleDrawer(false); openReserveModal();">
+        <span>Request Slot Reservation</span>
+        <span>&rarr;</span>
+      </button>
+      <a class="drawer-util-btn" style="text-decoration:none;" href="mailto:concierge@venta.pk" onclick="toggleDrawer(false);">
+        <span>Concierge (concierge@venta.pk)</span>
+        <span>&rarr;</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- HOME VIEW -->
+  <main id="home-view">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="edition-pill">
+        <span class="edition-dot"></span>
+        Winter 2026 · Opening edition · 15 sovereign pavilions · 1,485 residences available
+      </div>
+
+      <!-- Animated Isometric Cube & Orbit Emblem -->
+      <div class="vm-wrap" id="hero-emblem" aria-hidden="true">
+        <svg class="vm-svg" viewBox="0 0 200 200" fill="none">
+          <ellipse class="vm-orbit" pathLength="1" cx="100" cy="100" rx="82" ry="34" transform="rotate(-24 100 100)" />
+          <polygon class="vm-edge" style="--vm-d:0.05s" pathLength="1" points="100,44 148,72 100,100 52,72" />
+          <polygon class="vm-edge" style="--vm-d:0.18s" pathLength="1" points="52,72 100,100 100,156 52,128" />
+          <polygon class="vm-edge" style="--vm-d:0.30s" pathLength="1" points="148,72 148,128 100,156 100,100" />
+          <circle class="vm-bead" cx="174" cy="67" r="3.5" />
+          <circle class="vm-bead" cx="26" cy="133" r="2.8" />
+        </svg>
+      </div>
+
+      <h1 class="hero-title">Fifteen curated wings for select houses. One calm gallery.</h1>
+      <p class="hero-subtitle">
+        A fixed-architecture digital exhibition celebrating Pakistan’s defining ateliers, craft studios, and contemporary design houses—free from algorithmic feeds or auction noise.
+      </p>
+
+      <div class="hero-standards">
+        <div class="hero-standard-item"><span>&#10003;</span> SECP Verified Houses</div>
+        <div class="hero-standard-item"><span>&#10003;</span> 15 Sovereign Pavilions · 1,485 Slots</div>
+        <div class="hero-standard-item"><span>&#10003;</span> Zero Algorithmic Bidding</div>
+      </div>
+    </section>
+
+    <!-- FOUNDER'S NOTE -->
+    <section class="founder-section">
+      <div class="founder-card">
+        <div class="founder-kicker">Founder’s Editorial Note</div>
+        <p class="founder-quote">
+          “Great Pakistani craftsmanship deserves a permanent, quiet room—not a fleeting scroll. Venta gives every curated house an unhurried address where collectors arrive with intention.”
+        </p>
+        <div class="founder-sig">Abdullah Khan · Curator · Venta Pakistan</div>
+      </div>
+    </section>
+
+    <div class="container">
+      <!-- FIFTEEN SOVEREIGN PAVILIONS (SLOT 00) -->
+      <section class="section-block" id="pavilions-section">
+        <div class="section-header section-header-row">
+          <div>
+            <div class="section-kicker">Slot 00 · Wing Summits</div>
+            <h2 class="section-title">Fifteen Sovereign Pavilions</h2>
+          </div>
+          <p class="section-desc">
+            Each wing is crowned by a single Sovereign Pavilion—the largest architectural showcase above all 99 residences. Drag any pavilion cube 360° to inspect.
+          </p>
+        </div>
+
+        <div class="pavilion-stack" id="home-pavilions-list">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- EXHIBITION TIERS & ADMISSION (WITH INSTAGRAM BANNER ABOVE OFFERS) -->
+      <section class="section-block" id="offers-section">
+        <div class="section-header">
+          <div class="section-kicker">Exhibition Admission &amp; Patronage</div>
+          <h2 class="section-title">Fixed Residency Tiers</h2>
+          <p class="section-desc">
+            Transparent, flat exhibition fees with zero hidden commissions or bidding wars.
+          </p>
+        </div>
+
+        <!-- SLEEK INSTAGRAM JOURNAL BANNER ABOVE OFFERS -->
+        <div class="ig-banner-wrap">
+          <div class="ig-banner">
+            <div class="ig-banner-left">
+              <div class="ig-icon-box" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </div>
+              <div>
+                <div class="ig-kicker">Official Curatorial Dispatch</div>
+                <h3 class="ig-title">Follow Our Curated Journal on Instagram</h3>
+                <p class="ig-desc">
+                  Preview newly inducted Pakistani houses, exhibition announcements, and direct concierge inquiries at <strong>@ventastudios.biz</strong>.
+                </p>
+              </div>
+            </div>
+            <a class="btn-gold" href="https://www.instagram.com/ventastudios.biz?bqrl=ODBsZ3J3ZGJhem04" target="_blank" rel="noopener noreferrer">
+              Visit @ventastudios.biz &rarr;
+            </a>
+          </div>
+        </div>
+
+        <!-- THREE EXHIBITION OFFERS -->
+        <div class="tiers-grid">
+          <div class="tier-card featured">
+            <div>
+              <div class="tier-kicker">Slot 00 · Wing Summit</div>
+              <h3 class="tier-name">Sovereign Pavilion</h3>
+              <div class="tier-price">PKR 999 <span>/ 3 Months</span></div>
+              <ul class="tier-list">
+                <li>Single flagship placement crowning an entire wing</li>
+                <li>Interactive 360° Sovereign Pavilion display stage</li>
+                <li>Direct collector &amp; press concierge routing</li>
+                <li>Featured on the main Venta home exhibition</li>
+              </ul>
+            </div>
+            <button class="btn-gold" style="width:100%;" onclick="openReserveModal('', '00')">
+              Apply for Slot 00
+            </button>
+          </div>
+
+          <div class="tier-card">
+            <div>
+              <div class="tier-kicker">Slots 01 – 10 · First Row</div>
+              <h3 class="tier-name">Top 10 Patronage</h3>
+              <div class="tier-price">PKR 499 <span>/ 2 Months</span></div>
+              <ul class="tier-list">
+                <li>Immediate upper-gallery placement below Slot 00</li>
+                <li>Gold-accented 3D residence cube &amp; editorial card</li>
+                <li>Priority visibility on initial wing arrival</li>
+                <li>Verified house badge &amp; direct inquiry link</li>
+              </ul>
+            </div>
+            <button class="btn-primary" style="width:100%;" onclick="openReserveModal('', '01')">
+              Reserve Top 10 Slot
+            </button>
+          </div>
+
+          <div class="tier-card">
+            <div>
+              <div class="tier-kicker">Slots 11 – 99 · Permanent Wing</div>
+              <h3 class="tier-name">Standard Residences</h3>
+              <div class="tier-price">PKR 299 <span>/ 1 Month</span></div>
+              <ul class="tier-list">
+                <li>Fixed numbered architectural address in your wing</li>
+                <li>Interactive self-orbiting &amp; draggable 3D cube</li>
+                <li>Full SECP &amp; craft studio verification credentials</li>
+                <li>Zero algorithmic demotion or ad auction pressure</li>
+              </ul>
+            </div>
+            <button class="btn-primary" style="width:100%;" onclick="openReserveModal('', '11')">
+              Reserve Standard Slot
+            </button>
+          </div>
+        </div>
+
+        <!-- REFUND GUARANTEE BANNER -->
+        <div class="guarantee-banner">
+          <div class="guarantee-title">48-Hour Patronage Refund Guarantee</div>
+          <p class="guarantee-desc">
+            Every slot application undergoes manual curatorial review. If your house does not meet our charter criteria—or if you withdraw prior to wing publication within 48 hours—100% of your admission fee is refunded immediately.
+          </p>
+        </div>
+      </section>
+
+      <!-- VENTA CURATION CHARTER -->
+      <section class="section-block" id="charter-section">
+        <div class="section-header">
+          <div class="section-kicker">Governance &amp; Trust</div>
+          <h2 class="section-title">The Venta Curation Charter</h2>
+          <p class="section-desc">
+            Every resident house is vetted against four non-negotiable standards to preserve collector trust.
+          </p>
+        </div>
+
+        <div class="charter-grid">
+          <div class="charter-card">
+            <div class="charter-num">01</div>
+            <h3 class="charter-title">Legally Registered</h3>
+            <p class="charter-desc">
+              Verified registration with the Securities and Exchange Commission of Pakistan (SECP) or equivalent national trade credentials.
+            </p>
+          </div>
+          <div class="charter-card">
+            <div class="charter-num">02</div>
+            <h3 class="charter-title">Authentic &amp; Original</h3>
+            <p class="charter-desc">
+              Original design, documented provenance, and direct studio ownership—counterfeits and unauthorized resellers are strictly excluded.
+            </p>
+          </div>
+          <div class="charter-card">
+            <div class="charter-num">03</div>
+            <h3 class="charter-title">Culturally Respectful</h3>
+            <p class="charter-desc">
+              Work that honors Pakistan’s diverse regional heritage, artisanal communities, and dignified ethical production practices.
+            </p>
+          </div>
+          <div class="charter-card">
+            <div class="charter-num">04</div>
+            <h3 class="charter-title">High Visual Quality</h3>
+            <p class="charter-desc">
+              Editorial-grade photography, clear material specifications, and calm presentation aligned with Venta’s quiet luxury aesthetic.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- DEDICATED WING VIEW -->
+  <main id="wing-view" class="hidden">
+    <div class="container" id="wing-view-content">
+      <!-- Populated dynamically by JS -->
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <img
+      class="brand-logo-img footer-mark"
+      src="31462.png"
+      onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 80 80\'><rect width=\'80\' height=\'80\' rx=\'14\' fill=\'#0A0908\'/><path d=\'M22 20L36 52L50 20\' stroke=\'#D5B26E\' stroke-width=\'4.5\' fill=\'none\' stroke-linecap=\'round\' stroke-linejoin=\'round\'/><text x=\'40\' y=\'68\' text-anchor=\'middle\' font-family=\'Georgia, serif\' font-size=\'10\' letter-spacing=\'2.5\' fill=\'#E6D3A3\'>VENTA</text></svg>');"
+      alt="VENTA emblem"
+    />
+    <div class="footer-brand">VENTA</div>
+    <div class="footer-meta">Quiet Luxury Digital Exhibition · Karachi · Lahore · Islamabad · Pakistan</div>
+    <div class="footer-links">
+      <button onclick="navigateTo('home')">All 15 Wings</button>
+      <button onclick="navigateTo('home', 'offers-section')">Admission Tiers</button>
+      <button onclick="navigateTo('home', 'charter-section')">Curation Charter</button>
+      <a href="https://www.instagram.com/ventastudios.biz?bqrl=ODBsZ3J3ZGJhem04" target="_blank" rel="noopener noreferrer">Instagram (@ventastudios.biz)</a>
+      <button onclick="openPrivacyModal()">Privacy Policy</button>
+      <a href="mailto:concierge@venta.pk">Concierge</a>
+    </div>
+    <div class="footer-credits">
+      <div>Founder Abdullah Khan, Co-founder Umer Farooq</div>
+      <div>A project of Venta Studios, All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- RESERVATION MODAL -->
+  <div class="modal-backdrop" id="reserve-modal" role="dialog" aria-modal="true" aria-labelledby="reserve-modal-title">
+    <div class="modal-box">
+      <div class="modal-top">
+        <div>
+          <div class="modal-kicker">Winter 2026 Curation Intake</div>
+          <h3 class="modal-title" id="reserve-modal-title">Reserve a Residence</h3>
+        </div>
+        <button class="drawer-close" onclick="closeReserveModal()" aria-label="Close Modal">&times;</button>
+      </div>
+
+      <div id="reserve-form-container">
+        <form onsubmit="submitReservation(event)">
+          <div class="form-group">
+            <label class="form-label" for="res-wing">Select Exhibition Wing</label>
+            <select class="form-select" id="res-wing" required>
+              <!-- Populated by JS -->
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="res-slot">Preferred Slot Number (00 – 99)</label>
+            <input class="form-input" id="res-slot" type="text" placeholder="e.g., 00, 04, or 24" value="01" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="res-brand">House / Brand Name</label>
+            <input class="form-input" id="res-brand" type="text" placeholder="e.g., Atelier Zardosi Lahore" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="res-city">City &amp; Registration (SECP / NTN)</label>
+            <input class="form-input" id="res-city" type="text" placeholder="e.g., Karachi · SECP Registered" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="res-notes">Curatorial Notes / Instagram Handle</label>
+            <textarea class="form-textarea" id="res-notes" placeholder="Share your studio focus or @instagram handle for verification..."></textarea>
+          </div>
+          <button type="submit" class="btn-gold" style="width:100%;">Submit Dossier for Review</button>
+        </form>
+      </div>
+
+      <div id="reserve-success-container" class="hidden" style="text-align:center; padding:12px 0;">
+        <div class="pavilion-badge" style="margin-bottom:12px; color:var(--gold-deep); border-color:var(--gold-deep);">Dossier Received</div>
+        <h4 style="font-family:var(--font-display); font-size:26px; margin-bottom:8px;">Application Logged</h4>
+        <p id="reserve-success-msg" style="font-size:13px; color:var(--ink-muted); margin-bottom:20px;"></p>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <a class="btn-gold" href="https://www.instagram.com/ventastudios.biz?bqrl=ODBsZ3J3ZGJhem04" target="_blank" rel="noopener noreferrer">
+            Fast-Track via @ventastudios.biz
+          </a>
+          <button class="btn-ghost" onclick="closeReserveModal()">Return to Gallery</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INSPECT PAVILION MODAL -->
+  <div class="modal-backdrop" id="inspect-modal" role="dialog" aria-modal="true" aria-labelledby="inspect-title">
+    <div class="modal-box">
+      <div class="modal-top">
+        <div>
+          <div class="modal-kicker" id="inspect-kicker">WING 01 · Sovereign Pavilion</div>
+          <h3 class="modal-title" id="inspect-title">Pavilion Details</h3>
+        </div>
+        <button class="drawer-close" onclick="closeInspectModal()" aria-label="Close Modal">&times;</button>
+      </div>
+      <p id="inspect-desc" style="font-size:14px; color:var(--ink-muted); margin-bottom:18px; line-height:1.65;"></p>
+      <div style="background:var(--bg-surface); border:1px solid var(--border); border-radius:var(--radius-sm); padding:14px; margin-bottom:20px; font-size:12px; color:var(--ink-muted);">
+        <strong style="color:var(--ink); display:block; margin-bottom:4px;">Pavilion Privileges:</strong>
+        &bull; Crown position above all 99 numbered residences<br />
+        &bull; 3-month fixed exhibition tenure (PKR 999)<br />
+        &bull; Dedicated 360° interactive centerpiece
+      </div>
+      <div style="display:flex; gap:10px;">
+        <button class="btn-gold" style="flex:1;" id="inspect-reserve-btn">Reserve Slot 00</button>
+        <button class="btn-ghost" style="flex:1;" id="inspect-enter-btn">Enter Wing</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAVED PIECES MODAL -->
+  <div class="modal-backdrop" id="saved-modal" role="dialog" aria-modal="true" aria-labelledby="saved-modal-title">
+    <div class="modal-box saved-modal-box">
+      <div class="modal-top saved-modal-header">
+        <div>
+          <div class="modal-kicker">Collector Shortlist</div>
+          <div class="saved-modal-title-row">
+            <h3 class="modal-title" id="saved-modal-title">Saved Pieces</h3>
+            <span class="saved-count-pill" id="saved-modal-badge">0 Saved</span>
+          </div>
+        </div>
+        <button class="drawer-close" onclick="closeSavedModal()" aria-label="Close Modal">&times;</button>
+      </div>
+      <div id="saved-list-body" style="font-size:13px; color:var(--ink-muted);"></div>
+    </div>
+  </div>
+
+  <!-- CONCIERGE MODAL -->
+  <div class="modal-backdrop" id="concierge-modal" role="dialog" aria-modal="true" aria-labelledby="concierge-title">
+    <div class="modal-box">
+      <div class="modal-top">
+        <div>
+          <div class="modal-kicker">Curatorial Desk</div>
+          <h3 class="modal-title" id="concierge-title">Venta Concierge</h3>
+        </div>
+        <button class="drawer-close" onclick="closeConciergeModal()" aria-label="Close Modal">&times;</button>
+      </div>
+      <p style="font-size:13px; color:var(--ink-muted); margin-bottom:18px; line-height:1.65;">
+        For bespoke multi-wing inquiries, press credentials, or SECP documentation assistance, connect directly with our curatorial team in Pakistan.
+      </p>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <a class="btn-gold" href="mailto:concierge@venta.pk">
+          Email concierge@venta.pk
+        </a>
+        <a class="btn-ghost" href="https://www.instagram.com/ventastudios.biz?bqrl=ODBsZ3J3ZGJhem04" target="_blank" rel="noopener noreferrer">
+          Message @ventastudios.biz on Instagram
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRIVACY POLICY MODAL (DARK-LUXURY) -->
+  <div class="modal-backdrop" id="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title">
+    <div class="modal-box dark-luxury">
+      <div class="modal-top">
+        <div>
+          <div class="modal-kicker">VENTA — Quiet Luxury Showcase · Pakistan</div>
+          <h3 class="modal-title" id="privacy-modal-title">Privacy Policy</h3>
+        </div>
+        <button class="drawer-close" onclick="closePrivacyModal()" aria-label="Close Privacy Policy">&times;</button>
+      </div>
+
+      <div class="pp-effective">Effective Date: December 2026</div>
+
+      <p class="pp-intro">
+        VENTA (“we,” “our,” or “us”) respects the privacy of our visitors, collectors, and exhibiting houses. This Privacy Policy explains how information is collected, used, and protected when you browse our digital exhibition or apply for a gallery residence.
+      </p>
+
+      <div class="pp-section">
+        <h4>1. Information We Collect</h4>
+        <ul>
+          <li>
+            <strong>Exhibition &amp; Slot Applications:</strong> When you submit a reservation request for a Sovereign Pavilion, Top 10 Patronage slot, or Standard Residence, we collect the business and contact information you provide—such as your brand or house name, city, SECP/NTN registration details, website or Instagram handle, contact email/phone, and studio provenance notes.
+          </li>
+          <li>
+            <strong>Browsing &amp; Shortlist Preferences (“Saved Pieces”):</strong> To allow you to bookmark and review residences while exploring our wings, our website stores your shortlisted slot selections locally within your active browser session. We do not use invasive cross-site tracking cookies or sell visitor browsing profiles.
+          </li>
+        </ul>
+      </div>
+
+      <div class="pp-section">
+        <h4>2. How We Use Your Information</h4>
+        <ul>
+          <li>Verify SECP registration, brand authenticity, and ownership in accordance with the VENTA Curation Charter.</li>
+          <li>Process, review, and manage slot reservations, placement onboarding, and 1-to-3-month exhibition terms.</li>
+          <li>Administer our 48-Hour Patronage Refund Guarantee and communicate directly with applicants regarding their curatorial status.</li>
+        </ul>
+      </div>
+
+      <div class="pp-section">
+        <h4>3. Third-Party Links &amp; External Services</h4>
+        <ul>
+          <li>
+            <strong>Instagram (<a href="https://www.instagram.com/ventastudios.biz?bqrl=ODBsZ3J3ZGJhem04" target="_blank" rel="noopener noreferrer">@ventastudios.biz</a>):</strong> Our showcase links directly to our official Instagram journal. Once you leave our website or interact with Instagram, any information you share there is governed by Instagram’s (Meta’s) Privacy Policy.
+          </li>
+          <li>
+            <strong>Typography &amp; Technical Assets:</strong> Our site loads web fonts (Google Fonts) to render our editorial layout. Standard technical request data (such as your IP address and browser type) may be processed by these asset providers solely to deliver the page properly.
+          </li>
+        </ul>
+      </div>
+
+      <div class="pp-section">
+        <h4>4. Data Sharing &amp; Security</h4>
+        <p>
+          We do <strong>not</strong> sell, rent, trade, or distribute applicant credentials, contact details, or business documentation to third-party marketers, advertisers, or data brokers. Verification records are accessible only to VENTA’s internal curatorial and administrative team and are retained only as long as necessary to fulfill your exhibition term, refund window, or legal record-keeping obligations.
+        </p>
+      </div>
+
+      <div class="pp-section" style="margin-bottom:0;">
+        <h4>5. Your Rights &amp; Contact</h4>
+        <p>
+          You may request access to, correction of, or deletion of the business or contact information you have submitted to VENTA at any time (subject to active exhibition or verification requirements). To make a privacy inquiry or update your records, contact our curatorial desk at <a href="mailto:concierge@venta.pk">concierge@venta.pk</a>.
+        </p>
+      </div>
+
+      <div class="pp-footer-actions">
+        <span style="font-size:11px; color:rgba(248, 245, 238, 0.55);">Curatorial Desk · <a href="mailto:concierge@venta.pk" style="color:var(--gold-light); text-decoration:underline; text-underline-offset:3px;">concierge@venta.pk</a></span>
+        <button class="btn-gold" onclick="closePrivacyModal()">Acknowledge &amp; Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. EXHIBITION DATA (15 WINGS, 1,485 SLOTS + 15 SOVEREIGN PAVILIONS)
+    ========================================================================= */
+    const WINGS = [
+      {
+        id: 'wing-01',
+        code: 'WING 01',
+        name: 'Haute Couture & Bridal Ateliers',
+        shortDesc: 'Hand-embellished bridal heirloom houses, zardozi ateliers, and bespoke Pakistani couture salons.'
+      },
+      {
+        id: 'wing-02',
+        code: 'WING 02',
+        name: 'Fine Jewelry & Heritage Gemstones',
+        shortDesc: 'Swat emeralds, Skardu aquamarines, kundan-jadau craftsmanship, and contemporary fine goldsmiths.'
+      },
+      {
+        id: 'wing-03',
+        code: 'WING 03',
+        name: 'Artisanal Textiles & Handloom Craft',
+        shortDesc: 'Multani khes, Sindhi ajrak, Bahawalpuri chunri, and slow-woven natural fibre textile studios.'
+      },
+      {
+        id: 'wing-04',
+        code: 'WING 04',
+        name: 'Architectural & Interior Design Studios',
+        shortDesc: 'Spatial architects, limestone courtyard designers, and modernist Pakistani interior practices.'
+      },
+      {
+        id: 'wing-05',
+        code: 'WING 05',
+        name: 'Bespoke Furniture & Object Makers',
+        shortDesc: 'Sheesham wood joinery, Chinioti brass inlay, marble sculptural tables, and collectible objects.'
+      },
+      {
+        id: 'wing-06',
+        code: 'WING 06',
+        name: 'Fine Art, Calligraphy & Sculpture',
+        shortDesc: 'Contemporary Pakistani painters, classical khattati calligraphers, and bronze/stone sculptors.'
+      },
+      {
+        id: 'wing-07',
+        code: 'WING 07',
+        name: 'Botanical Perfumery & Apothecary',
+        shortDesc: 'Small-batch Ruh Gulab distillers, aged oud blenders, and botanical skincare formulators.'
+      },
+      {
+        id: 'wing-08',
+        code: 'WING 08',
+        name: 'Saddlery, Leathercraft & Footwear',
+        shortDesc: 'Hand-stitched Peshawari chappal masters, vegetable-tanned leather trunks, and bespoke shoemakers.'
+      },
+      {
+        id: 'wing-09',
+        code: 'WING 09',
+        name: 'Horology, Metalwork & Tableware',
+        shortDesc: 'Engraved copperware, hand-hammered brass vessels, ceramicists, and precision collectors’ pieces.'
+      },
+      {
+        id: 'wing-10',
+        code: 'WING 10',
+        name: 'Contemporary Ready-to-Wear & Resort',
+        shortDesc: 'Minimalist silhouettes, architectural tailoring, and refined everyday luxury labels from Pakistan.'
+      },
+      {
+        id: 'wing-11',
+        code: 'WING 11',
+        name: 'Digital Technology & Audio',
+        shortDesc: 'Flagship smartphones, laptops, tablets, smartwatches, studio headphones, cameras, and precision tech accessories.'
+      },
+      {
+        id: 'wing-12',
+        code: 'WING 12',
+        name: 'Smart Living & Appliances',
+        shortDesc: 'Architectural air conditioners, refrigerators, washing machines, air fryers, designer kitchen appliances, and connected smart-home objects.'
+      },
+      {
+        id: 'wing-13',
+        code: 'WING 13',
+        name: 'Beauty & Personal Care',
+        shortDesc: 'Botanical skincare, luxury cosmetics, haircare formulations, grooming essentials, and contemporary beauty houses.'
+      },
+      {
+        id: 'wing-14',
+        code: 'WING 14',
+        name: 'Gourmet & Everyday Essentials',
+        shortDesc: 'Artisanal packaged foods, specialty coffee, single-origin tea, gourmet provisions, beverages, and curated everyday essentials.'
+      },
+      {
+        id: 'wing-15',
+        code: 'WING 15',
+        name: 'Health, Fitness & Wellness',
+        shortDesc: 'Studio fitness equipment, sports accessories, active lifestyle gear, and holistic wellness essentials.'
+      }
+    ];
+
+    let activeWingId = 'home';
+    let wingExpanded = false;
+    const savedPieces = new Set();
+
+    /* =========================================================================
+       2. HERO EMBLEM REVEAL & INITIALIZATION
+    ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      const emblem = document.getElementById('hero-emblem');
+      if (emblem) {
+        requestAnimationFrame(() => {
+          emblem.classList.add('vm-ready');
+          setTimeout(() => emblem.classList.add('vm-done'), 80);
+        });
+      }
+      renderDrawerAndSelect();
+      renderHomePavilions();
+      updateSavedCount();
+    });
+
+    /* =========================================================================
+       3. SOVEREIGN PAVILION 3D ORBIT ENGINE (SLOT 00)
+    ========================================================================= */
+    const orbitRegistry = [];
+    let orbitRaf = null;
+
+    function registerOrbit(rigEl, degEl, initialY) {
+      if (!rigEl) return;
+      const state = {
+        rig: rigEl,
+        degEl: degEl,
+        rotX: -14,
+        rotY: initialY || 28,
+        velY: 0.22,
+        dragging: false,
+        lastX: 0,
+        lastY: 0
+      };
+
+      const onDown = (x, y) => {
+        state.dragging = true;
+        state.lastX = x;
+        state.lastY = y;
+      };
+
+      const onMove = (x, y) => {
+        if (!state.dragging) return;
+        const dx = x - state.lastX;
+        const dy = y - state.lastY;
+        state.lastX = x;
+        state.lastY = y;
+        state.rotY += dx * 0.65;
+        state.rotX = Math.max(-55, Math.min(55, state.rotX - dy * 0.45));
+        state.velY = dx * 0.12;
+      };
+
+      const onUp = () => {
+        state.dragging = false;
+      };
+
+      rigEl.addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        onDown(e.clientX, e.clientY);
+      });
+      window.addEventListener('mousemove', (e) => onMove(e.clientX, e.clientY));
+      window.addEventListener('mouseup', onUp);
+
+      rigEl.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          onDown(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+      rigEl.addEventListener('touchmove', (e) => {
+        if (e.touches.length === 1 && state.dragging) {
+          onMove(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+      rigEl.addEventListener('touchend', onUp);
+
+      orbitRegistry.push(state);
+      if (!orbitRaf) {
+        orbitRaf = requestAnimationFrame(stepOrbits);
+      }
+    }
+
+    function stepOrbits() {
+      for (let i = orbitRegistry.length - 1; i >= 0; i--) {
+        const s = orbitRegistry[i];
+        if (!document.body.contains(s.rig)) {
+          orbitRegistry.splice(i, 1);
+          continue;
+        }
+        if (!s.dragging) {
+          s.rotY += s.velY;
+          s.velY += (0.22 - s.velY) * 0.04;
+          s.rotX += (-14 - s.rotX) * 0.03;
+        }
+        s.rig.style.transform = `rotateX(${s.rotX.toFixed(2)}deg) rotateY(${s.rotY.toFixed(2)}deg)`;
+        if (s.degEl) {
+          const norm = ((Math.round(s.rotY) % 360) + 360) % 360;
+          s.degEl.textContent = `Orbit ${norm}°`;
+        }
+      }
+      if (orbitRegistry.length > 0) {
+        orbitRaf = requestAnimationFrame(stepOrbits);
+      } else {
+        orbitRaf = null;
+      }
+    }
+
+    /* =========================================================================
+       4. ORDINARY SLOT 3D CUBE ENGINE (SLOTS 01–99 · SHARED TICK + INTERSECTION)
+    ========================================================================= */
+    (function () {
+      'use strict';
+      function h(tag, cls, text) {
+        const e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text != null) e.textContent = text;
+        return e;
+      }
+      function clamp(v, a, b) {
+        return Math.max(a, Math.min(b, v));
+      }
+      const rm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+      const IDLE = rm ? 0 : 0.35;
+      const HOME_RX = -15;
+      const TILT_AMP = rm ? 0 : 6;
+      const ROLL_AMP = rm ? 0 : 2;
+      const TILT_PERIOD = 9000;
+      const visibleSlots = new Set();
+      let runningSlots = false;
+      let lastTime = 0;
+      let dragState = null;
+
+      function makeCubeElem(n, wingCode) {
+        const cube = h('div', 'vs-cube');
+        const padded = String(n).padStart(2, '0');
+        ['fr', 'bk', 'rt', 'lf', 'tp', 'bt'].forEach((f) => {
+          const face = h('div', 'vs-face vs-' + f);
+          if (f === 'fr') {
+            face.appendChild(h('span', 'vs-face-num', padded));
+            face.appendChild(h('span', 'vs-face-sub', 'Available'));
+          } else if (f === 'bk') {
+            face.appendChild(h('span', 'vs-face-num', 'VENTA'));
+            face.appendChild(h('span', 'vs-face-sub', wingCode));
+          } else if (f === 'rt') {
+            face.appendChild(h('span', 'vs-face-num', padded));
+            face.appendChild(h('span', 'vs-face-sub', n <= 10 ? 'Top 10' : 'Residence'));
+          } else if (f === 'lf') {
+            face.appendChild(h('span', 'vs-face-num', '2026'));
+            face.appendChild(h('span', 'vs-face-sub', 'Gallery'));
+          } else if (f === 'tp') {
+            face.appendChild(h('span', 'vs-face-num', padded));
+            face.appendChild(h('span', 'vs-face-sub', 'Slot'));
+          } else if (f === 'bt') {
+            face.appendChild(h('span', 'vs-face-num', 'SECP'));
+            face.appendChild(h('span', 'vs-face-sub', 'Verified'));
+          }
+          cube.appendChild(face);
+        });
+        return cube;
+      }
+
+      const io = ('IntersectionObserver' in window)
+        ? new IntersectionObserver((entries) => {
+            entries.forEach((en) => {
+              const st = en.target._vsState;
+              if (!st) return;
+              if (en.isIntersecting) visibleSlots.add(st);
+              else visibleSlots.delete(st);
+            });
+            if (visibleSlots.size && !runningSlots) {
+              runningSlots = true;
+              lastTime = 0;
+              requestAnimationFrame(tickSlots);
+            }
+          }, { rootMargin: '200px' })
+        : null;
+
+      function tickSlots(now) {
+        if (!visibleSlots.size) {
+          runningSlots = false;
+          return;
+        }
+        const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 0.016;
+        lastTime = now;
+        const phase = (now / TILT_PERIOD) * Math.PI * 2;
+        visibleSlots.forEach((st) => {
+          if (!document.body.contains(st.scene)) {
+            visibleSlots.delete(st);
+            return;
+          }
+          if (!st.dragging) {
+            st.ry += st.vy * dt * 60;
+            st.vy += (IDLE - st.vy) * 0.04;
+            const targetRx = HOME_RX + Math.sin(phase + st.phaseOffset) * TILT_AMP;
+            const targetRz = Math.cos(phase * 0.7 + st.phaseOffset) * ROLL_AMP;
+            st.rx += (targetRx - st.rx) * 0.04;
+            st.rz += (targetRz - st.rz) * 0.04;
+          }
+          st.cube.style.transform =
+            `rotateX(${st.rx.toFixed(2)}deg) rotateY(${st.ry.toFixed(2)}deg) rotateZ(${st.rz.toFixed(2)}deg)`;
+        });
+        requestAnimationFrame(tickSlots);
+      }
+
+      window.initSlotScene = function (zoneEl, n, wingCode) {
+        if (!zoneEl) return;
+        zoneEl.innerHTML = '';
+        const scene = h('div', 'vs-scene');
+        scene.setAttribute('aria-label', `Slot ${String(n).padStart(2, '0')} interactive 3D cube`);
+        const cube = makeCubeElem(n, wingCode);
+        scene.appendChild(cube);
+        zoneEl.appendChild(scene);
+
+        const st = {
+          scene,
+          cube,
+          rx: HOME_RX,
+          ry: 24 + (n * 19) % 360,
+          rz: 0,
+          vy: IDLE,
+          dragging: false,
+          phaseOffset: n * 0.55
+        };
+        scene._vsState = st;
+
+        const startDrag = (x, y) => {
+          st.dragging = true;
+          dragState = { st, x, y };
+        };
+
+        scene.addEventListener('mousedown', (e) => {
+          e.preventDefault();
+          startDrag(e.clientX, e.clientY);
+        });
+
+        scene.addEventListener('touchstart', (e) => {
+          if (e.touches.length === 1) {
+            startDrag(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        }, { passive: true });
+
+        if (io) {
+          io.observe(scene);
+        } else {
+          visibleSlots.add(st);
+          if (!runningSlots) {
+            runningSlots = true;
+            requestAnimationFrame(tickSlots);
+          }
+        }
+      };
+
+      window.addEventListener('mousemove', (e) => {
+        if (!dragState) return;
+        const dx = e.clientX - dragState.x;
+        const dy = e.clientY - dragState.y;
+        dragState.x = e.clientX;
+        dragState.y = e.clientY;
+        dragState.st.ry += dx * 0.7;
+        dragState.st.rx = clamp(dragState.st.rx - dy * 0.5, -65, 65);
+        dragState.st.vy = dx * 0.14;
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (dragState) {
+          dragState.st.dragging = false;
+          dragState = null;
+        }
+      });
+
+      window.addEventListener('touchmove', (e) => {
+        if (!dragState || e.touches.length !== 1) return;
+        const dx = e.touches[0].clientX - dragState.x;
+        const dy = e.touches[0].clientY - dragState.y;
+        dragState.x = e.touches[0].clientX;
+        dragState.y = e.touches[0].clientY;
+        dragState.st.ry += dx * 0.7;
+        dragState.st.rx = clamp(dragState.st.rx - dy * 0.5, -65, 65);
+        dragState.st.vy = dx * 0.14;
+      }, { passive: true });
+
+      window.addEventListener('touchend', () => {
+        if (dragState) {
+          dragState.st.dragging = false;
+          dragState = null;
+        }
+      });
+    })();
+
+    /* =========================================================================
+       5. RENDER PAVILIONS, DRAWER, AND WING PAGES
+    ========================================================================= */
+    function buildPavilionCardHTML(wing, isWingPage) {
+      const desc = isWingPage
+        ? `Positioned above all 99 residences, Slot 00 commands the single most prominent placement in this wing, the largest advertising space in this wing, and the first visual impression in this wing—reserved exclusively for one defining house at a time.`
+        : `${wing.shortDesc} Crowning ${wing.code} with a dedicated 360° flagship showcase and priority collector routing.`;
+
+      const actionButtons = isWingPage
+        ? `
+          <button class="btn-gold" onclick="openReserveModal('${wing.id}', '00')">
+            Reserve Slot 00
+          </button>
+          <button class="btn-dark-ghost" onclick="openInspectModal('${wing.id}')">
+            Inspect Pavilion
+          </button>
+        `
+        : `
+          <button class="btn-gold" onclick="openInspectModal('${wing.id}')">
+            Inspect Pavilion
+          </button>
+          <button class="btn-dark-ghost" onclick="navigateTo('${wing.id}')">
+            Enter Wing &rarr;
+          </button>
+        `;
+
+      return `
+        <article class="pavilion-card">
+          <div class="sov-stage">
+            <div class="sov-orbit">
+              <div class="sov-ring"></div>
+              <div class="sov-rig" data-sov-rig tabindex="0" aria-label="Interactive 360 Sovereign Pavilion Viewer">
+                <div class="sov-face sov-front">
+                  <span class="f-num">00</span>
+                  <span class="f-lbl">${wing.code}</span>
+                </div>
+                <div class="sov-face sov-back">
+                  <span class="f-num">VENTA</span>
+                  <span class="f-lbl">Edition 01</span>
+                </div>
+                <div class="sov-face sov-right">
+                  <span class="f-num">00</span>
+                  <span class="f-lbl">Sovereign</span>
+                </div>
+                <div class="sov-face sov-left">
+                  <span class="f-num">PKR</span>
+                  <span class="f-lbl">999 / 3 Mo</span>
+                </div>
+                <div class="sov-face sov-top">
+                  <span class="f-num">00</span>
+                  <span class="f-lbl">Pavilion</span>
+                </div>
+                <div class="sov-face sov-bottom">
+                  <span class="f-num">2026</span>
+                  <span class="f-lbl">Pakistan</span>
+                </div>
+              </div>
+            </div>
+            <div class="sov-hud">
+              <span>Drag 360°</span>
+              <span>&bull;</span>
+              <span data-sov-deg>Orbit 28°</span>
+            </div>
+          </div>
+
+          <div class="pavilion-body">
+            <div>
+              <div class="pavilion-meta-row">
+                <span class="pavilion-badge">${wing.code} &bull; Slot 00 Sovereign Pavilion</span>
+                <span class="pavilion-price">PKR 999 / 3 Months</span>
+              </div>
+              <h3 class="pavilion-title">${wing.name}</h3>
+              <p class="pavilion-desc">${desc}</p>
+            </div>
+
+            <div>
+              <div class="pavilion-specs">
+                <span>1 Sovereign Summit</span>
+                <span>&bull;</span>
+                <span>99 Wing Residences</span>
+                <span>&bull;</span>
+                <span>SECP Verified Houses</span>
+              </div>
+              <div class="pavilion-actions" style="margin-top:16px;">
+                ${actionButtons}
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderHomePavilions() {
+      const container = document.getElementById('home-pavilions-list');
+      container.innerHTML = WINGS.map((w) => buildPavilionCardHTML(w, false)).join('');
+      container.querySelectorAll('.sov-stage').forEach((stage, i) => {
+        registerOrbit(
+          stage.querySelector('[data-sov-rig]'),
+          stage.querySelector('[data-sov-deg]'),
+          24 + i * 17
+        );
+      });
+    }
+
+    function renderDrawerAndSelect() {
+      const list = document.getElementById('drawer-wing-list');
+      const select = document.getElementById('res-wing');
+
+      WINGS.forEach((w) => {
+        const btn = document.createElement('button');
+        btn.className = 'drawer-wing-btn';
+        btn.id = `nav-btn-${w.id}`;
+        btn.onclick = () => {
+          navigateTo(w.id);
+          toggleDrawer(false);
+        };
+        const pillText = (w.id === 'wing-03' || w.id === 'wing-07') ? '1 Occupied · 98 Open' : 'Slot 00 + 99 Open';
+        btn.innerHTML = `
+          <span>${w.code} · ${w.name.split('&')[0].trim()}</span>
+          <span class="wing-pill">${pillText}</span>
+        `;
+        list.appendChild(btn);
+
+        const opt = document.createElement('option');
+        opt.value = w.id;
+        opt.textContent = `${w.code} — ${w.name}`;
+        select.appendChild(opt);
+      });
+    }
+
+    function renderWingPage(wing) {
+      const content = document.getElementById('wing-view-content');
+      const visibleCount = wingExpanded ? 99 : 10;
+
+      // Clean inline SVG fallbacks
+      const fallbackLogoSVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+          <rect width="120" height="120" fill="#FAF6F0"/>
+          <circle cx="60" cy="60" r="52" fill="none" stroke="#8B2635" stroke-width="2.5"/>
+          <circle cx="60" cy="40" r="14" fill="#A62C3B"/>
+          <path d="M46 40 Q60 32 74 40 M47 45 Q60 37 73 45 M49 34 Q60 28 71 34" stroke="#701823" stroke-width="1.5" fill="none"/>
+          <line x1="42" y1="50" x2="78" y2="28" stroke="#D9B38C" stroke-width="3" stroke-linecap="round"/>
+          <text x="60" y="75" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="16" fill="#701823">crochetbyZ</text>
+          <text x="60" y="90" text-anchor="middle" font-family="sans-serif" font-size="6.5" letter-spacing="1" fill="#8B2635">HANDMADE WITH LOVE</text>
+        </svg>`
+      );
+
+      const fallbackProductSVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
+          <rect width="600" height="450" fill="#3B3128"/>
+          <g transform="translate(190, 155)">
+            <circle cx="0" cy="-68" r="18" fill="#F4C430"/><circle cx="34" cy="-59" r="18" fill="#EBB424"/>
+            <circle cx="59" cy="-34" r="18" fill="#F4C430"/><circle cx="68" cy="0" r="18" fill="#EBB424"/>
+            <circle cx="59" cy="34" r="18" fill="#F4C430"/><circle cx="34" cy="59" r="18" fill="#EBB424"/>
+            <circle cx="0" cy="68" r="18" fill="#F4C430"/><circle cx="-34" cy="59" r="18" fill="#EBB424"/>
+            <circle cx="-59" cy="34" r="18" fill="#F4C430"/><circle cx="-68" cy="0" r="18" fill="#EBB424"/>
+            <circle cx="-59" cy="-34" r="18" fill="#F4C430"/><circle cx="-34" cy="-59" r="18" fill="#EBB424"/>
+            <circle cx="0" cy="0" r="52" fill="#3A2214" stroke="#26150B" stroke-width="4"/>
+            <circle cx="0" cy="0" r="36" fill="none" stroke="#4D2E1C" stroke-width="3" stroke-dasharray="4 4"/>
+            <circle cx="0" cy="0" r="20" fill="none" stroke="#4D2E1C" stroke-width="3" stroke-dasharray="3 3"/>
+          </g>
+          <g transform="translate(425, 130)">
+            <circle cx="0" cy="0" r="46" fill="none" stroke="#F4C430" stroke-width="18" stroke-dasharray="14 6"/>
+            <circle cx="0" cy="0" r="26" fill="#3B3128"/>
+          </g>
+          <g transform="translate(415, 290)">
+            <circle cx="0" cy="0" r="48" fill="none" stroke="#EBB424" stroke-width="18" stroke-dasharray="14 6"/>
+            <circle cx="0" cy="0" r="27" fill="#3B3128"/>
+          </g>
+          <g transform="translate(160, 325)">
+            <circle cx="0" cy="0" r="54" fill="#F4C430"/>
+            <path d="M-45 -20 Q0 15 45 -20 M-50 5 Q0 35 50 5 M-35 -40 Q10 -5 35 -40 M-30 35 Q10 10 30 35" stroke="#D49E15" stroke-width="3" fill="none"/>
+            <path d="M48 25 C95 45, 120 85, 175 75 C210 68, 225 95, 260 88" stroke="#F4C430" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>`
+      );
+
+      const fallbackZovixProductSVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
+          <rect width="600" height="450" fill="#2A2623"/>
+          <circle cx="150" cy="85" r="56" fill="#6A3326" stroke="#8A4B3A" stroke-width="5"/>
+          <circle cx="150" cy="85" r="44" fill="#5D7B36"/>
+          <circle cx="110" cy="245" r="58" fill="#6A3326" stroke="#8A4B3A" stroke-width="5"/>
+          <circle cx="110" cy="245" r="46" fill="#4F7928"/>
+          <circle cx="165" cy="380" r="56" fill="#6A3326" stroke="#8A4B3A" stroke-width="5"/>
+          <circle cx="165" cy="380" r="44" fill="#A8553A"/>
+          <rect x="290" y="45" width="190" height="360" rx="10" fill="#1C1B18" stroke="#C4A464" stroke-width="2"/>
+          <text x="385" y="92" text-anchor="middle" font-family="sans-serif" font-size="13" letter-spacing="2" fill="#D5C49A">18+ HERBS &amp; OILS</text>
+          <path d="M350 330 Q356 270 368 245 M382 330 Q385 260 398 235 M412 330 Q416 272 426 248" stroke="#C49A45" stroke-width="5" fill="none" stroke-linecap="round"/>
+        </svg>`
+      );
+
+      const fallbackZovixBottleSVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
+          <rect width="600" height="450" fill="#231F1B"/>
+          <rect x="175" y="135" width="96" height="245" rx="16" fill="#181512" stroke="#C4A464" stroke-width="2"/>
+          <rect x="200" y="88" width="46" height="47" rx="6" fill="#C9C5BD"/>
+          <text x="223" y="218" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#F5F2EB">X</text>
+          <text x="223" y="248" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="13" letter-spacing="2" fill="#7D984C">ZOVIX</text>
+          <text x="223" y="264" text-anchor="middle" font-family="sans-serif" font-size="8" letter-spacing="1.5" fill="#D5C49A">HAIR OIL</text>
+          <rect x="315" y="75" width="125" height="305" rx="8" fill="#151310" stroke="#C4A464" stroke-width="2"/>
+          <text x="377" y="155" text-anchor="middle" font-family="Georgia, serif" font-size="40" fill="#F5F2EB">X</text>
+          <text x="377" y="190" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="15" letter-spacing="2.5" fill="#7D984C">ZOVIX</text>
+          <text x="377" y="207" text-anchor="middle" font-family="sans-serif" font-size="8" letter-spacing="2" fill="#9BB36B">— ORGANIC —</text>
+        </svg>`
+      );
+
+      let slotsHTML = '';
+      for (let num = 1; num <= visibleCount; num++) {
+        const padded = String(num).padStart(2, '0');
+        const isTopTen = num <= 10;
+        const priceLabel = isTopTen ? 'PKR 499 · 2 months' : 'PKR 299 · 1 month';
+
+        if (wing.id === 'wing-03' && num === 1) {
+          const occupiedKey = `${wing.code} — Slot 01 (crochetbyZ)`;
+          const isSaved = savedPieces.has(occupiedKey);
+          let savedCustomProductSrc = null;
+          try {
+            savedCustomProductSrc = localStorage.getItem('venta_wing03_slot01_product_img') || localStorage.getItem('venta_wing03_slot11_product_img');
+          } catch (err) {
+            savedCustomProductSrc = null;
+          }
+          const initialProductSrc = savedCustomProductSrc || 'https://i.ibb.co/d4GVbKwn/Meta-AI-935542820-1860224971769383-8623186407656031072-n-20261207-204023.webp';
+
+          slotsHTML += `
+            <article class="vs-card top-ten occupied-house">
+              <div class="vs-card-head">
+                <span>Slot 01</span>
+                <span class="vs-tier-tag">Top 10 Patronage · Occupied · Verified House</span>
+              </div>
+              <div class="vs-product-stage-2d">
+                <div class="vs-product-frame-2d">
+                  <img
+                    id="wing03-slot01-product-img"
+                    src="${initialProductSrc}"
+                    onerror="this.onerror=null; this.src='${fallbackProductSVG}';"
+                    alt="crochetbyZ handcrafted brown and yellow sunflower crochet coasters and yellow yarn"
+                  />
+                  <input
+                    type="file"
+                    id="wing03-slot01-file-input"
+                    accept="image/*"
+                    class="hidden"
+                    onchange="handleSlotProductUpload(event, 'wing03-slot01-product-img', 'venta_wing03_slot01_product_img')"
+                  />
+                  <button
+                    type="button"
+                    class="vs-photo-picker-btn"
+                    onclick="document.getElementById('wing03-slot01-file-input').click()"
+                    aria-label="Select Product Photo for Wing 03 Slot 01"
+                  >
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                      <circle cx="12" cy="13" r="4"></circle>
+                    </svg>
+                    <span>Select Product Photo</span>
+                  </button>
+                </div>
+              </div>
+              <div class="vs-card-body">
+                <div class="vs-brand-header-row">
+                  <div class="vs-brand-logo-wrap">
+                    <img
+                      src="29666.png"
+                      onerror="this.onerror=null; this.classList.add('is-fallback'); this.src='${fallbackLogoSVG}';"
+                      alt="crochetbyZ official brand logo"
+                    />
+                  </div>
+                  <div>
+                    <div class="vs-house-meta" style="margin-bottom:3px;">Verified Resident House &bull; Wing 03 &bull; Top 10 Patronage</div>
+                    <h3 class="vs-house-name" style="margin-bottom:0;">crochetbyZ</h3>
+                  </div>
+                </div>
+
+                <div class="vs-brand-bio">
+                  Handcrafted crochet pieces 🧶 Every stitch made with love ♡ Custom orders available 📩 DM to shop@crochetbyzar
+                </div>
+
+                <div class="vs-desc-gap-divider"></div>
+
+                <p class="vs-product-desc">
+                  I've used brown and yellow yarn to make a set of sunflower coasters<br />
+                  And they come with a crochet pot to store them .....this acts as a sunflower pot also
+                </p>
+
+                <a class="vs-ig-standout-cta" href="https://www.instagram.com/crochetbyzar?gwpx=dGZldHNqcmQzYW5i" target="_blank" rel="noopener noreferrer">
+                  <div class="vs-ig-cta-left">
+                    <div class="vs-ig-cta-icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="vs-ig-cta-kicker">Official Atelier Instagram</div>
+                      <div class="vs-ig-cta-handle">@crochetbyzar</div>
+                    </div>
+                  </div>
+                  <span class="vs-ig-cta-arrow">Shop &amp; DM on Instagram &rarr;</span>
+                </a>
+
+                <div class="vs-card-actions">
+                  <a class="vs-card-btn" style="text-decoration:none;" href="https://www.instagram.com/crochetbyzar?gwpx=dGZldHNqcmQzYW5i" target="_blank" rel="noopener noreferrer">
+                    Inquire / Shop @crochetbyzar
+                  </a>
+                  <button class="vs-save-btn ${isSaved ? 'saved' : ''}" onclick="toggleSavePiece('${occupiedKey.replace(/'/g, "\\'")}', this)" title="Save Piece to Shortlist">
+                    ${isSaved ? '&#9829;' : '&#9825;'}
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+          continue;
+        }
+
+        if (wing.id === 'wing-07' && num === 1) {
+          const occupiedKey = `${wing.code} — Slot 01 (zovixorganic)`;
+          const isSaved = savedPieces.has(occupiedKey);
+          let savedCustomProductSrc1 = null;
+          let savedCustomProductSrc2 = null;
+          try {
+            savedCustomProductSrc1 = localStorage.getItem('venta_wing07_slot01_product_img_1') || localStorage.getItem('venta_wing07_slot01_product_img');
+            savedCustomProductSrc2 = localStorage.getItem('venta_wing07_slot01_product_img_2');
+          } catch (err) {
+            savedCustomProductSrc1 = null;
+            savedCustomProductSrc2 = null;
+          }
+          const initialProductSrc1 = savedCustomProductSrc1 || 'https://i.ibb.co/TDxSfpZk/Meta-AI-AQNNz-Fzg-j-KNp21kbo-N6cl-YJUp-NQWif-MAv-Jfrl55-RSS5a-KS3e0-C9-OCAk-FHw-WNvi-YZUfegz522lx-FSv-L.jpg';
+          const initialProductSrc2 = savedCustomProductSrc2 || 'https://i.ibb.co/tpdrrvrq/Meta-AI-AQNWdec8-Aq-Og4imu-Vno-Gun-Vir2-Lbewq-Ayrxh-FP3gsc5or-LUADITVB5-CNq-CFIbdq-N-RC6-JEXSp2t-Q0x-Qsk.jpg';
+
+          slotsHTML += `
+            <article class="vs-card top-ten occupied-house">
+              <div class="vs-card-head">
+                <span>Slot 01</span>
+                <span class="vs-tier-tag">Top 10 Patronage · Occupied · Verified House</span>
+              </div>
+              <div class="vs-product-stage-2d">
+                <div class="vs-product-dual-grid">
+                  <div class="vs-product-frame-2d">
+                    <img
+                      id="wing07-slot01-product-img-1"
+                      src="${initialProductSrc1}"
+                      onerror="this.onerror=null; this.src='${fallbackZovixProductSVG}';"
+                      alt="ZOVIX Organic Hair Oil cold-pressed blend of 18+ natural oils and herbal ingredients — Photo 1"
+                    />
+                    <input
+                      type="file"
+                      id="wing07-slot01-file-input-1"
+                      accept="image/*"
+                      class="hidden"
+                      onchange="handleSlotProductUpload(event, 'wing07-slot01-product-img-1', 'venta_wing07_slot01_product_img_1')"
+                    />
+                    <button
+                      type="button"
+                      class="vs-photo-picker-btn"
+                      onclick="document.getElementById('wing07-slot01-file-input-1').click()"
+                      aria-label="Select Photo 1 for Wing 07 Slot 01"
+                    >
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                        <circle cx="12" cy="13" r="4"></circle>
+                      </svg>
+                      <span>Select Photo 1</span>
+                    </button>
+                  </div>
+
+                  <div class="vs-product-frame-2d">
+                    <img
+                      id="wing07-slot01-product-img-2"
+                      src="${initialProductSrc2}"
+                      onerror="this.onerror=null; this.src='${fallbackZovixBottleSVG}';"
+                      alt="ZOVIX Organic Hair Oil cold-pressed formula bottle and packaging — Photo 2"
+                    />
+                    <input
+                      type="file"
+                      id="wing07-slot01-file-input-2"
+                      accept="image/*"
+                      class="hidden"
+                      onchange="handleSlotProductUpload(event, 'wing07-slot01-product-img-2', 'venta_wing07_slot01_product_img_2')"
+                    />
+                    <button
+                      type="button"
+                      class="vs-photo-picker-btn"
+                      onclick="document.getElementById('wing07-slot01-file-input-2').click()"
+                      aria-label="Select Photo 2 for Wing 07 Slot 01"
+                    >
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                        <circle cx="12" cy="13" r="4"></circle>
+                      </svg>
+                      <span>Select Photo 2</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="vs-card-body">
+                <div class="vs-brand-header-row">
+                  <div class="vs-brand-logo-wrap" style="background:#1D1A16;">
+                    <img
+                      src="31383.png"
+                      onerror="this.onerror=null; this.classList.add('is-fallback'); this.src='${fallbackZovixLogoSVG}';"
+                      alt="zovixorganic official brand logo"
+                    />
+                  </div>
+                  <div>
+                    <div class="vs-house-meta" style="margin-bottom:3px;">Verified Resident House &bull; Wing 07 &bull; Top 10 Patronage</div>
+                    <h3 class="vs-house-name" style="margin-bottom:0;">zovixorganic</h3>
+                  </div>
+                </div>
+
+                <div class="vs-brand-bio">
+                  Website: zovixorganic.com &middot; Product: ZOVIX Organic Hair Oil — Rs 1,499 | Rs 250 Delivery Pakistan &middot; &ldquo;Not Your Ordinary Formula&rdquo;
+                </div>
+
+                <div class="vs-desc-gap-divider"></div>
+
+                <p class="vs-product-desc">
+                  Website: zovixorganic.com<br /><br />
+                  Product: ZOVIX Organic Hair Oil — Rs 1,499 | Rs 250 Delivery Pakistan<br /><br />
+                  Speciality:<br />
+                  A cold-pressed blend of 18+ natural oils and herbs — &ldquo;Not Your Ordinary Formula&rdquo;. Zero mineral oil, zero parabens. Made for healthy growth, stronger roots, less breakage and natural shine. One formula, no variants of the oil itself.<br /><br />
+                  Price:<br />
+                  - 120 ml — 1 bottle Rs 1,499, 2 bottles Rs 2,999, 3 bottles Rs 4,499<br />
+                  - 150 ml — 1 bottle Rs 1,999, 2 bottles Rs 3,999, 3 bottles Rs 5,999<br />
+                  - Delivery Rs 250 flat, Cash on Delivery.<br /><br />
+                  Varieties:<br />
+                  Just the two sizes — 120 ml and 150 ml. Same oil in both, no other varieties.
+                </p>
+
+                <a class="vs-ig-standout-cta" href="https://www.instagram.com/lockinsalman?dmpr=czlhcHZoaXE2Mzg3" target="_blank" rel="noopener noreferrer">
+                  <div class="vs-ig-cta-left">
+                    <div class="vs-ig-cta-icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="vs-ig-cta-kicker">Official Atelier Instagram</div>
+                      <div class="vs-ig-cta-handle">@lockinsalman</div>
+                    </div>
+                  </div>
+                  <span class="vs-ig-cta-arrow">Shop &amp; DM on Instagram &rarr;</span>
+                </a>
+
+                <div class="vs-card-actions">
+                  <a class="vs-card-btn" style="text-decoration:none;" href="https://www.instagram.com/lockinsalman?dmpr=czlhcHZoaXE2Mzg3" target="_blank" rel="noopener noreferrer">
+                    Inquire / Shop @lockinsalman
+                  </a>
+                  <button class="vs-save-btn ${isSaved ? 'saved' : ''}" onclick="toggleSavePiece('${occupiedKey.replace(/'/g, "\\'")}', this)" title="Save Piece to Shortlist">
+                    ${isSaved ? '&#9829;' : '&#9825;'}
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+          continue;
+        }
+
+        const key = `${wing.code} — Slot ${padded}`;
+        const isSaved = savedPieces.has(key);
+
+        slotsHTML += `
+          <article class="vs-card ${isTopTen ? 'top-ten' : ''}">
+            <div class="vs-card-head">
+              <span>Slot ${padded}</span>
+              <span class="vs-tier-tag">${isTopTen ? 'Top 10 Patronage' : 'Standard Residence'}</span>
+            </div>
+            <div class="vs-cube-zone" data-slot-zone="${num}"></div>
+            <div class="vs-card-body">
+              <div class="vs-house-meta">Unoccupied Residence &bull; ${priceLabel}</div>
+              <h3 class="vs-house-name">Slot ${padded} Available</h3>
+              <p class="vs-house-desc">
+                Permanent architectural address in ${wing.name}. Secured with SECP verification and direct collector routing.
+              </p>
+              <div class="vs-card-actions">
+                <button class="vs-card-btn" onclick="openReserveModal('${wing.id}', '${padded}')">
+                  Reserve Slot ${padded}
+                </button>
+                <button class="vs-save-btn ${isSaved ? 'saved' : ''}" onclick="toggleSavePiece('${key.replace(/'/g, "\\'")}', this)" title="Save Piece to Shortlist">
+                  ${isSaved ? '&#9829;' : '&#9825;'}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      const wingStatusBadge = (wing.id === 'wing-03' || wing.id === 'wing-07')
+        ? `${wing.code} &bull; 1 Occupied &bull; 98 Open`
+        : `${wing.code} &bull; Slot 00 + 99 Residences`;
+
+      const expandBtnLabel = wingExpanded
+        ? 'Show Top 10 Residences Only'
+        : 'Show More Residences (All 99 Slots)';
+
+      content.innerHTML = `
+        <div class="wing-nav-bar">
+          <button class="btn-ghost" onclick="navigateTo('home')">&larr; Back to All 15 Wings</button>
+          <span class="edition-pill" style="margin:0;">${wingStatusBadge}</span>
+        </div>
+
+        <div class="wing-header-banner">
+          <div class="section-kicker">${wing.code} · Dedicated Exhibition Wing</div>
+          <h1 class="section-title" style="margin:6px 0 10px;">${wing.name}</h1>
+          <p class="section-desc">${wing.shortDesc}</p>
+        </div>
+
+        <div style="margin-bottom:40px;">
+          ${buildPavilionCardHTML(wing, true)}
+        </div>
+
+        <div class="section-header" style="max-width:760px; margin:0 auto 24px;">
+          <div class="section-kicker">Numbered Residences · Slots 01 – 99</div>
+          <h2 class="section-title">Wing Residences</h2>
+          <p class="section-desc">Drag any residence cube 360° to inspect availability and tier placement.</p>
+        </div>
+
+        <div class="slots-stack" id="wing-slots-stack">
+          ${slotsHTML}
+        </div>
+
+        <div class="expand-controls">
+          <button class="btn-primary" onclick="toggleWingExpand('${wing.id}')">
+            ${expandBtnLabel}
+          </button>
+        </div>
+      `;
+
+      // Initialize Sovereign Pavilion orbit on wing page
+      const stage = content.querySelector('.sov-stage');
+      if (stage) {
+        registerOrbit(
+          stage.querySelector('[data-sov-rig]'),
+          stage.querySelector('[data-sov-deg]'),
+          28
+        );
+      }
+
+       // Initialize ordinary slot 3D cubes
+     const fallbackZovixProductSVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
+          <rect width="600" height="450" fill="#2A2623"/>
+          <circle cx="150" cy="85" r="56" fill="#6A3326" stroke="#8A4B3A" stroke-width="5"/>
+          <circle cx="150" cy="85" r="44" fill="#5D7B36"/>
+          <circle cx="110" cy="245" r="58" fill="#6A3326" stroke="#8A4B3A" stroke-width="5"/>
+          <circle cx="110" cy="245" r="46" fill="#4F7928"/>
+          <circle cx="165" cy="380" r="56" fill="#6A3326" stroke="#8A4B3A" stroke-width="5"/>
+          <circle cx="165" cy="380" r="44" fill="#A8553A"/>
+          <rect x="290" y="45" width="190" height="360" rx="10" fill="#1C1B18" stroke="#C4A464" stroke-width="2"/>
+          <text x="385" y="92" text-anchor="middle" font-family="sans-serif" font-size="13" letter-spacing="2" fill="#D5C49A">18+ HERBS &amp; OILS</text>
+          <path d="M350 330 Q356 270 368 245 M382 330 Q385 260 398 235 M412 330 Q416 272 426 248" stroke="#C49A45" stroke-width="5" fill="none" stroke-linecap="round"/>
+        </svg>`
+      );
+
+      const fallbackZovixBottleSVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
+          <rect width="600" height="450" fill="#231F1B"/>
+          <rect x="175" y="135" width="96" height="245" rx="16" fill="#181512" stroke="#C4A464" stroke-width="2"/>
+          <rect x="200" y="88" width="46" height="47" rx="6" fill="#C9C5BD"/>
+          <text x="223" y="218" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#F5F2EB">X</text>
+          <text x="223" y="248" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="13" letter-spacing="2" fill="#7D984C">ZOVIX</text>
+          <text x="223" y="264" text-anchor="middle" font-family="sans-serif" font-size="8" letter-spacing="1.5" fill="#D5C49A">HAIR OIL</text>
+          <rect x="315" y="75" width="125" height="305" rx="8" fill="#151310" stroke="#C4A464" stroke-width="2"/>
+          <text x="377" y="155" text-anchor="middle" font-family="Georgia, serif" font-size="40" fill="#F5F2EB">X</text>
+          <text x="377" y="190" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="15" letter-spacing="2.5" fill="#7D984C">ZOVIX</text>
+          <text x="377" y="207" text-anchor="middle" font-family="sans-serif" font-size="8" letter-spacing="2" fill="#9BB36B">— ORGANIC —</text>
+        </svg>`
+      );
+
+      let slotsHTML = '';
+      for (let num = 1; num <= visibleCount; num++) {
+        const padded = String(num).padStart(2, '0');
+        const isTopTen = num <= 10;
+        const priceLabel = isTopTen ? 'PKR 499 · 2 months' : 'PKR 299 · 1 month';
+
+        if (wing.id === 'wing-03' && num === 1) {
+          const occupiedKey = `${wing.code} — Slot 01 (crochetbyZ)`;
+          const isSaved = savedPieces.has(occupiedKey);
+          let savedCustomProductSrc = null;
+          try {
+            savedCustomProductSrc = localStorage.getItem('venta_wing03_slot01_product_img') || localStorage.getItem('venta_wing03_slot11_product_img');
+          } catch (err) {
+            savedCustomProductSrc = null;
+          }
+          const initialProductSrc = savedCustomProductSrc || 'https://i.ibb.co/d4GVbKwn/Meta-AI-935542820-1860224971769383-8623186407656031072-n-20261207-204023.webp';
+
+          slotsHTML += `
+            <article class="vs-card top-ten occupied-house">
+              <div class="vs-card-head">
+                <span>Slot 01</span>
+                <span class="vs-tier-tag">Top 10 Patronage · Occupied · Verified House</span>
+              </div>
+              <div class="vs-product-stage-2d">
+                <div class="vs-product-frame-2d">
+                  <img
+                    id="wing03-slot01-product-img"
+                    src="${initialProductSrc}"
+                    onerror="this.onerror=null; this.src='${fallbackProductSVG}';"
+                    alt="crochetbyZ handcrafted brown and yellow sunflower crochet coasters and yellow yarn"
+                  />
+                  <input
+                    type="file"
+                    id="wing03-slot01-file-input"
+                    accept="image/*"
+                    class="hidden"
+                    onchange="handleSlotProductUpload(event, 'wing03-slot01-product-img', 'venta_wing03_slot01_product_img')"
+                  />
+                  <button
+                    type="button"
+                    class="vs-photo-picker-btn"
+                    onclick="document.getElementById('wing03-slot01-file-input').click()"
+                    aria-label="Select Product Photo for Wing 03 Slot 01"
+                  >
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                      <circle cx="12" cy="13" r="4"></circle>
+                    </svg>
+                    <span>Select Product Photo</span>
+                  </button>
+                </div>
+              </div>
+              <div class="vs-card-body">
+                <div class="vs-brand-header-row">
+                  <div class="vs-brand-logo-wrap">
+                    <img
+                      src="29666.png"
+                      onerror="this.onerror=null; this.classList.add('is-fallback'); this.src='${fallbackLogoSVG}';"
+                      alt="crochetbyZ official brand logo"
+                    />
+                  </div>
+                  <div>
+                    <div class="vs-house-meta" style="margin-bottom:3px;">Verified Resident House &bull; Wing 03 &bull; Top 10 Patronage</div>
+                    <h3 class="vs-house-name" style="margin-bottom:0;">crochetbyZ</h3>
+                  </div>
+                </div>
+
+                <div class="vs-brand-bio">
+                  Handcrafted crochet pieces 🧶 Every stitch made with love ♡ Custom orders available 📩 DM to shop@crochetbyzar
+                </div>
+
+                <div class="vs-desc-gap-divider"></div>
+
+                <p class="vs-product-desc">
+                  I've used brown and yellow yarn to make a set of sunflower coasters<br />
+                  And they come with a crochet pot to store them .....this acts as a sunflower pot also
+                </p>
+
+                <a class="vs-ig-standout-cta" href="https://www.instagram.com/crochetbyzar?gwpx=dGZldHNqcmQzYW5i" target="_blank" rel="noopener noreferrer">
+                  <div class="vs-ig-cta-left">
+                    <div class="vs-ig-cta-icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="vs-ig-cta-kicker">Official Atelier Instagram</div>
+                      <div class="vs-ig-cta-handle">@crochetbyzar</div>
+                    </div>
+                  </div>
+                  <span class="vs-ig-cta-arrow">Shop &amp; DM on Instagram &rarr;</span>
+                </a>
+
+                <div class="vs-card-actions">
+                  <a class="vs-card-btn" style="text-decoration:none;" href="https://www.instagram.com/crochetbyzar?gwpx=dGZldHNqcmQzYW5i" target="_blank" rel="noopener noreferrer">
+                    Inquire / Shop @crochetbyzar
+                  </a>
+                  <button class="vs-save-btn ${isSaved ? 'saved' : ''}" onclick="toggleSavePiece('${occupiedKey.replace(/'/g, "\\'")}', this)" title="Save Piece to Shortlist">
+                    ${isSaved ? '&#9829;' : '&#9825;'}
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+          continue;
+        }
+
+        if (wing.id === 'wing-07' && num === 1) {
+          const occupiedKey = `${wing.code} — Slot 01 (zovixorganic)`;
+          const isSaved = savedPieces.has(occupiedKey);
+          let savedCustomProductSrc1 = null;
+          let savedCustomProductSrc2 = null;
+          try {
+            savedCustomProductSrc1 = localStorage.getItem('venta_wing07_slot01_product_img_1') || localStorage.getItem('venta_wing07_slot01_product_img');
+            savedCustomProductSrc2 = localStorage.getItem('venta_wing07_slot01_product_img_2');
+          } catch (err) {
+            savedCustomProductSrc1 = null;
+            savedCustomProductSrc2 = null;
+          }
+          const initialProductSrc1 = savedCustomProductSrc1 || 'https://i.ibb.co/TDxSfpZk/Meta-AI-AQNNz-Fzg-j-KNp21kbo-N6cl-YJUp-NQWif-MAv-Jfrl55-RSS5a-KS3e0-C9-OCAk-FHw-WNvi-YZUfegz522lx-FSv-L.jpg';
+          const initialProductSrc2 = savedCustomProductSrc2 || 'https://i.ibb.co/tpdrrvrq/Meta-AI-AQNWdec8-Aq-Og4imu-Vno-Gun-Vir2-Lbewq-Ayrxh-FP3gsc5or-LUADITVB5-CNq-CFIbdq-N-RC6-JEXSp2t-Q0x-Qsk.jpg';
+
+          slotsHTML += `
+            <article class="vs-card top-ten occupied-house">
+              <div class="vs-card-head">
+                <span>Slot 01</span>
+                <span class="vs-tier-tag">Top 10 Patronage · Occupied · Verified House</span>
+              </div>
+              <div class="vs-product-stage-2d">
+                <div class="vs-product-dual-grid">
+                  <div class="vs-product-frame-2d">
+                    <img
+                      id="wing07-slot01-product-img-1"
+                      src="${initialProductSrc1}"
+                      onerror="this.onerror=null; this.src='${fallbackZovixProductSVG}';"
+                      alt="ZOVIX Organic Hair Oil cold-pressed blend of 18+ natural oils and herbal ingredients — Photo 1"
+                    />
+                    <input
+                      type="file"
+                      id="wing07-slot01-file-input-1"
+                      accept="image/*"
+                      class="hidden"
+                      onchange="handleSlotProductUpload(event, 'wing07-slot01-product-img-1', 'venta_wing07_slot01_product_img_1')"
+                    />
+                    <button
+                      type="button"
+                      class="vs-photo-picker-btn"
+                      onclick="document.getElementById('wing07-slot01-file-input-1').click()"
+                      aria-label="Select Photo 1 for Wing 07 Slot 01"
+                    >
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1- content.querySelectorAll('[data-slot-zone]').forEach((zone) => {
+        const n = parseInt(zone.getAttribute('data-slot-zone'), 10);
+        window.initSlotScene(zone, n, wing.code);
+      });
+    }
+
+    function toggleWingExpand(wingId) {
+      wingExpanded = !wingExpanded;
+      const wing = WINGS.find((w) => w.id === wingId);
+      if (wing) renderWingPage(wing);
+    }
+
+    function handleSlotProductUpload(event, imgElementId, storageKey) {
+      const file = event.target && event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const dataUrl = e.target && e.target.result;
+        if (!dataUrl) return;
+        const imgEl = document.getElementById(imgElementId);
+        if (imgEl) {
+          imgEl.onerror = null;
+          imgEl.src = dataUrl;
+        }
+        try {
+          localStorage.setItem(storageKey, dataUrl);
+        } catch (err) {
+          // Ignore storage quota errors if image is very large; current session view still updates
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    /* =========================================================================
+       6. NAVIGATION & INTERACTIVE MODALS
+    ========================================================================= */
+    function navigateTo(target, anchorId) {
+      activeWingId = target;
+      wingExpanded = false;
+      document.querySelectorAll('.drawer-wing-btn').forEach((b) => b.classList.remove('active'));
+      const activeBtn = document.getElementById(`nav-btn-${target}`);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      const homeView = document.getElementById('home-view');
+      const wingView = document.getElementById('wing-view');
+
+      if (target === 'home') {
+        wingView.classList.add('hidden');
+        homeView.classList.remove('hidden');
+        if (anchorId) {
+          const el = document.getElementById(anchorId);
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      } else {
+        const wing = WINGS.find((w) => w.id === target);
+        if (wing) {
+          homeView.classList.add('hidden');
+          wingView.classList.remove('hidden');
+          renderWingPage(wing);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+    }
+
+    function toggleDrawer(open) {
+      const drawer = document.getElementById('nav-drawer');
+      const backdrop = document.getElementById('drawer-backdrop');
+      if (open) {
+        drawer.classList.add('open');
+        backdrop.classList.add('open');
+      } else {
+        drawer.classList.remove('open');
+        backdrop.classList.remove('open');
+      }
+    }
+
+    function updateSavedCount() {
+      const count = savedPieces.size;
+      const el = document.getElementById('saved-count');
+      const drawerEl = document.getElementById('drawer-saved-count');
+      const badgeEl = document.getElementById('saved-modal-badge');
+      if (el) el.textContent = String(count);
+      if (drawerEl) drawerEl.textContent = String(count);
+      if (badgeEl) badgeEl.textContent = `${count} ${count === 1 ? 'Saved' : 'Saved'}`;
+    }
+
+    function toggleSavePiece(key, btnEl) {
+      if (savedPieces.has(key)) {
+        savedPieces.delete(key);
+        if (btnEl) {
+          btnEl.classList.remove('saved');
+          btnEl.innerHTML = '&#9825;';
+        }
+      } else {
+        savedPieces.add(key);
+        if (btnEl) {
+          btnEl.classList.add('saved');
+          btnEl.innerHTML = '&#9829;';
+        }
+      }
+      updateSavedCount();
+    }
+
+    function removeSavedPiece(key) {
+      savedPieces.delete(key);
+      updateSavedCount();
+      renderSavedModalBody();
+    }
+
+    function clearSavedPieces() {
+      savedPieces.clear();
+      updateSavedCount();
+      renderSavedModalBody();
+    }
+
+    function renderSavedModalBody() {
+      const body = document.getElementById('saved-list-body');
+      if (!body) return;
+
+      if (savedPieces.size === 0) {
+        body.innerHTML = `
+          <div class="saved-empty-state">
+            No residences or pieces saved yet. Explore any wing and select the heart icon on a residence card to build your shortlist.
+          </div>
+        `;
+      } else {
+        const items = Array.from(savedPieces).map((item) => {
+          const safeKey = item.replace(/'/g, "\\'");
+          return `
+            <li class="saved-item-row">
+              <span class="saved-item-name">${item}</span>
+              <button type="button" class="saved-remove-btn" onclick="removeSavedPiece('${safeKey}')">Remove</button>
+            </li>
+          `;
+        }).join('');
+
+        body.innerHTML = `
+          <ul class="saved-list">${items}</ul>
+          <div class="saved-footer-bar">
+            <span style="font-size:11.5px; color:var(--ink-subtle);">${savedPieces.size} ${savedPieces.size === 1 ? 'item' : 'items'} in shortlist</span>
+            <button type="button" class="saved-remove-btn" onclick="clearSavedPieces()">Clear All</button>
+          </div>
+        `;
+      }
+    }
+
+    function openSavedModal() {
+      updateSavedCount();
+      renderSavedModalBody();
+      document.getElementById('saved-modal').classList.add('open');
+    }
+
+    function closeSavedModal() {
+      document.getElementById('saved-modal').classList.remove('open');
+    }
+
+    function openReserveModal(wingId = '', slotNum = '01') {
+      const select = document.getElementById('res-wing');
+      const slotInput = document.getElementById('res-slot');
+      if (wingId && select) select.value = wingId;
+      if (slotInput) slotInput.value = slotNum;
+
+      document.getElementById('reserve-form-container').classList.remove('hidden');
+      document.getElementById('reserve-success-container').classList.add('hidden');
+      document.getElementById('reserve-modal').classList.add('open');
+    }
+
+    function closeReserveModal() {
+      document.getElementById('reserve-modal').classList.remove('open');
+    }
+
+    function submitReservation(event) {
+      event.preventDefault();
+      const wingVal = document.getElementById('res-wing').value;
+      const wingObj = WINGS.find((w) => w.id === wingVal);
+      const slotVal = document.getElementById('res-slot').value.trim() || '01';
+      const brandVal = document.getElementById('res-brand').value.trim();
+
+      document.getElementById('reserve-success-msg').textContent =
+        `Your reservation dossier for "${brandVal}" targeting ${wingObj ? wingObj.code : wingVal} · Slot ${slotVal} has been logged for manual curatorial review under our 48-Hour Patronage Refund Guarantee.`;
+
+      document.getElementById('reserve-form-container').classList.add('hidden');
+      document.getElementById('reserve-success-container').classList.remove('hidden');
+    }
+
+    // Direct Instagram reservation routing for 'Reserve a Slot'
+    const VENTA_RESERVE_INSTA_URL = 'https://www.instagram.com/ventastudios.biz?bqrl=ODBsZ3J3ZGJhem04';
+    function openReserveModal() {
+      window.open(VENTA_RESERVE_INSTA_URL, '_blank', 'noopener,noreferrer');
+    }
+
+    function openInspectModal(wingId) {
+      const wing = WINGS.find((w) => w.id === wingId);
+      if (!wing) return;
+      document.getElementById('inspect-kicker').textContent = `${wing.code} · Sovereign Pavilion`;
+      document.getElementById('inspect-title').textContent = wing.name;
+      document.getElementById('inspect-desc').textContent =
+        `${wing.shortDesc} Positioned above all 99 residences, Slot 00 commands the single most prominent placement in this wing.`;
+
+      document.getElementById('inspect-reserve-btn').onclick = () => {
+        closeInspectModal();
+        openReserveModal(wing.id, '00');
+      };
+      document.getElementById('inspect-enter-btn').onclick = () => {
+        closeInspectModal();
+        navigateTo(wing.id);
+      };
+
+      document.getElementById('inspect-modal').classList.add('open');
+    }
+
+    function closeInspectModal() {
+      document.getElementById('inspect-modal').classList.remove('open');
+    }
+
+    function openConciergeModal() {
+      document.getElementById('concierge-modal').classList.add('open');
+    }
+
+    function closeConciergeModal() {
+      document.getElementById('concierge-modal').classList.remove('open');
+    }
+
+    function openPrivacyModal() {
+      document.getElementById('privacy-modal').classList.add('open');
+    }
+
+    function closePrivacyModal() {
+      document.getElementById('privacy-modal').classList.remove('open');
+    }
+  </script>
+</body>
+</html>
+```
