@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -888,7 +888,7 @@
       }
     }
 
-     .sov-orbit {
+    .sov-orbit {
       width: 164px;
       height: 164px;
       position: relative;
@@ -3220,6 +3220,17 @@
         </svg>`
       );
 
+      const fallbackZovixLogoSVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+          <rect width="120" height="120" fill="#1D1A16"/>
+          <text x="60" y="64" text-anchor="middle" font-family="Georgia, serif" font-size="48" fill="#F5F2EB">X</text>
+          <path d="M60 44 C66 26, 82 22, 84 22 C84 36, 74 46, 60 44 Z" fill="#6E8B3D"/>
+          <path d="M55 54 C42 46, 36 36, 36 34 C46 34, 54 42, 55 54 Z" fill="#6E8B3D"/>
+          <text x="60" y="88" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="14" letter-spacing="2.5" fill="#7D984C">ZOVIX</text>
+          <text x="60" y="101" text-anchor="middle" font-family="sans-serif" font-size="6.5" letter-spacing="2" fill="#9BB36B">— ORGANIC —</text>
+        </svg>`
+      );
+
       const fallbackZovixProductSVG = "data:image/svg+xml;utf8," + encodeURIComponent(
         `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
           <rect width="600" height="450" fill="#2A2623"/>
@@ -3584,191 +3595,8 @@
         );
       }
 
-       // Initialize ordinary slot 3D cubes
-     const fallbackZovixProductSVG = "data:image/svg+xml;utf8," + encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
-          <rect width="600" height="450" fill="#2A2623"/>
-          <circle cx="150" cy="85" r="56" fill="#6A3326" stroke="#8A4B3A" stroke-width="5"/>
-          <circle cx="150" cy="85" r="44" fill="#5D7B36"/>
-          <circle cx="110" cy="245" r="58" fill="#6A3326" stroke="#8A4B3A" stroke-width="5"/>
-          <circle cx="110" cy="245" r="46" fill="#4F7928"/>
-          <circle cx="165" cy="380" r="56" fill="#6A3326" stroke="#8A4B3A" stroke-width="5"/>
-          <circle cx="165" cy="380" r="44" fill="#A8553A"/>
-          <rect x="290" y="45" width="190" height="360" rx="10" fill="#1C1B18" stroke="#C4A464" stroke-width="2"/>
-          <text x="385" y="92" text-anchor="middle" font-family="sans-serif" font-size="13" letter-spacing="2" fill="#D5C49A">18+ HERBS &amp; OILS</text>
-          <path d="M350 330 Q356 270 368 245 M382 330 Q385 260 398 235 M412 330 Q416 272 426 248" stroke="#C49A45" stroke-width="5" fill="none" stroke-linecap="round"/>
-        </svg>`
-      );
-
-      const fallbackZovixBottleSVG = "data:image/svg+xml;utf8," + encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
-          <rect width="600" height="450" fill="#231F1B"/>
-          <rect x="175" y="135" width="96" height="245" rx="16" fill="#181512" stroke="#C4A464" stroke-width="2"/>
-          <rect x="200" y="88" width="46" height="47" rx="6" fill="#C9C5BD"/>
-          <text x="223" y="218" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#F5F2EB">X</text>
-          <text x="223" y="248" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="13" letter-spacing="2" fill="#7D984C">ZOVIX</text>
-          <text x="223" y="264" text-anchor="middle" font-family="sans-serif" font-size="8" letter-spacing="1.5" fill="#D5C49A">HAIR OIL</text>
-          <rect x="315" y="75" width="125" height="305" rx="8" fill="#151310" stroke="#C4A464" stroke-width="2"/>
-          <text x="377" y="155" text-anchor="middle" font-family="Georgia, serif" font-size="40" fill="#F5F2EB">X</text>
-          <text x="377" y="190" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="15" letter-spacing="2.5" fill="#7D984C">ZOVIX</text>
-          <text x="377" y="207" text-anchor="middle" font-family="sans-serif" font-size="8" letter-spacing="2" fill="#9BB36B">— ORGANIC —</text>
-        </svg>`
-      );
-
-      let slotsHTML = '';
-      for (let num = 1; num <= visibleCount; num++) {
-        const padded = String(num).padStart(2, '0');
-        const isTopTen = num <= 10;
-        const priceLabel = isTopTen ? 'PKR 499 · 2 months' : 'PKR 299 · 1 month';
-
-        if (wing.id === 'wing-03' && num === 1) {
-          const occupiedKey = `${wing.code} — Slot 01 (crochetbyZ)`;
-          const isSaved = savedPieces.has(occupiedKey);
-          let savedCustomProductSrc = null;
-          try {
-            savedCustomProductSrc = localStorage.getItem('venta_wing03_slot01_product_img') || localStorage.getItem('venta_wing03_slot11_product_img');
-          } catch (err) {
-            savedCustomProductSrc = null;
-          }
-          const initialProductSrc = savedCustomProductSrc || 'https://i.ibb.co/d4GVbKwn/Meta-AI-935542820-1860224971769383-8623186407656031072-n-20261207-204023.webp';
-
-          slotsHTML += `
-            <article class="vs-card top-ten occupied-house">
-              <div class="vs-card-head">
-                <span>Slot 01</span>
-                <span class="vs-tier-tag">Top 10 Patronage · Occupied · Verified House</span>
-              </div>
-              <div class="vs-product-stage-2d">
-                <div class="vs-product-frame-2d">
-                  <img
-                    id="wing03-slot01-product-img"
-                    src="${initialProductSrc}"
-                    onerror="this.onerror=null; this.src='${fallbackProductSVG}';"
-                    alt="crochetbyZ handcrafted brown and yellow sunflower crochet coasters and yellow yarn"
-                  />
-                  <input
-                    type="file"
-                    id="wing03-slot01-file-input"
-                    accept="image/*"
-                    class="hidden"
-                    onchange="handleSlotProductUpload(event, 'wing03-slot01-product-img', 'venta_wing03_slot01_product_img')"
-                  />
-                  <button
-                    type="button"
-                    class="vs-photo-picker-btn"
-                    onclick="document.getElementById('wing03-slot01-file-input').click()"
-                    aria-label="Select Product Photo for Wing 03 Slot 01"
-                  >
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
-                      <circle cx="12" cy="13" r="4"></circle>
-                    </svg>
-                    <span>Select Product Photo</span>
-                  </button>
-                </div>
-              </div>
-              <div class="vs-card-body">
-                <div class="vs-brand-header-row">
-                  <div class="vs-brand-logo-wrap">
-                    <img
-                      src="29666.png"
-                      onerror="this.onerror=null; this.classList.add('is-fallback'); this.src='${fallbackLogoSVG}';"
-                      alt="crochetbyZ official brand logo"
-                    />
-                  </div>
-                  <div>
-                    <div class="vs-house-meta" style="margin-bottom:3px;">Verified Resident House &bull; Wing 03 &bull; Top 10 Patronage</div>
-                    <h3 class="vs-house-name" style="margin-bottom:0;">crochetbyZ</h3>
-                  </div>
-                </div>
-
-                <div class="vs-brand-bio">
-                  Handcrafted crochet pieces 🧶 Every stitch made with love ♡ Custom orders available 📩 DM to shop@crochetbyzar
-                </div>
-
-                <div class="vs-desc-gap-divider"></div>
-
-                <p class="vs-product-desc">
-                  I've used brown and yellow yarn to make a set of sunflower coasters<br />
-                  And they come with a crochet pot to store them .....this acts as a sunflower pot also
-                </p>
-
-                <a class="vs-ig-standout-cta" href="https://www.instagram.com/crochetbyzar?gwpx=dGZldHNqcmQzYW5i" target="_blank" rel="noopener noreferrer">
-                  <div class="vs-ig-cta-left">
-                    <div class="vs-ig-cta-icon" aria-hidden="true">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                      </svg>
-                    </div>
-                    <div>
-                      <div class="vs-ig-cta-kicker">Official Atelier Instagram</div>
-                      <div class="vs-ig-cta-handle">@crochetbyzar</div>
-                    </div>
-                  </div>
-                  <span class="vs-ig-cta-arrow">Shop &amp; DM on Instagram &rarr;</span>
-                </a>
-
-                <div class="vs-card-actions">
-                  <a class="vs-card-btn" style="text-decoration:none;" href="https://www.instagram.com/crochetbyzar?gwpx=dGZldHNqcmQzYW5i" target="_blank" rel="noopener noreferrer">
-                    Inquire / Shop @crochetbyzar
-                  </a>
-                  <button class="vs-save-btn ${isSaved ? 'saved' : ''}" onclick="toggleSavePiece('${occupiedKey.replace(/'/g, "\\'")}', this)" title="Save Piece to Shortlist">
-                    ${isSaved ? '&#9829;' : '&#9825;'}
-                  </button>
-                </div>
-              </div>
-            </article>
-          `;
-          continue;
-        }
-
-        if (wing.id === 'wing-07' && num === 1) {
-          const occupiedKey = `${wing.code} — Slot 01 (zovixorganic)`;
-          const isSaved = savedPieces.has(occupiedKey);
-          let savedCustomProductSrc1 = null;
-          let savedCustomProductSrc2 = null;
-          try {
-            savedCustomProductSrc1 = localStorage.getItem('venta_wing07_slot01_product_img_1') || localStorage.getItem('venta_wing07_slot01_product_img');
-            savedCustomProductSrc2 = localStorage.getItem('venta_wing07_slot01_product_img_2');
-          } catch (err) {
-            savedCustomProductSrc1 = null;
-            savedCustomProductSrc2 = null;
-          }
-          const initialProductSrc1 = savedCustomProductSrc1 || 'https://i.ibb.co/TDxSfpZk/Meta-AI-AQNNz-Fzg-j-KNp21kbo-N6cl-YJUp-NQWif-MAv-Jfrl55-RSS5a-KS3e0-C9-OCAk-FHw-WNvi-YZUfegz522lx-FSv-L.jpg';
-          const initialProductSrc2 = savedCustomProductSrc2 || 'https://i.ibb.co/tpdrrvrq/Meta-AI-AQNWdec8-Aq-Og4imu-Vno-Gun-Vir2-Lbewq-Ayrxh-FP3gsc5or-LUADITVB5-CNq-CFIbdq-N-RC6-JEXSp2t-Q0x-Qsk.jpg';
-
-          slotsHTML += `
-            <article class="vs-card top-ten occupied-house">
-              <div class="vs-card-head">
-                <span>Slot 01</span>
-                <span class="vs-tier-tag">Top 10 Patronage · Occupied · Verified House</span>
-              </div>
-              <div class="vs-product-stage-2d">
-                <div class="vs-product-dual-grid">
-                  <div class="vs-product-frame-2d">
-                    <img
-                      id="wing07-slot01-product-img-1"
-                      src="${initialProductSrc1}"
-                      onerror="this.onerror=null; this.src='${fallbackZovixProductSVG}';"
-                      alt="ZOVIX Organic Hair Oil cold-pressed blend of 18+ natural oils and herbal ingredients — Photo 1"
-                    />
-                    <input
-                      type="file"
-                      id="wing07-slot01-file-input-1"
-                      accept="image/*"
-                      class="hidden"
-                      onchange="handleSlotProductUpload(event, 'wing07-slot01-product-img-1', 'venta_wing07_slot01_product_img_1')"
-                    />
-                    <button
-                      type="button"
-                      class="vs-photo-picker-btn"
-                      onclick="document.getElementById('wing07-slot01-file-input-1').click()"
-                      aria-label="Select Photo 1 for Wing 07 Slot 01"
-                    >
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1- content.querySelectorAll('[data-slot-zone]').forEach((zone) => {
+      // Initialize ordinary slot 3D cubes
+      content.querySelectorAll('[data-slot-zone]').forEach((zone) => {
         const n = parseInt(zone.getAttribute('data-slot-zone'), 10);
         window.initSlotScene(zone, n, wing.code);
       });
@@ -3955,12 +3783,6 @@
       document.getElementById('reserve-success-container').classList.remove('hidden');
     }
 
-    // Direct Instagram reservation routing for 'Reserve a Slot'
-    const VENTA_RESERVE_INSTA_URL = 'https://www.instagram.com/ventastudios.biz?bqrl=ODBsZ3J3ZGJhem04';
-    function openReserveModal() {
-      window.open(VENTA_RESERVE_INSTA_URL, '_blank', 'noopener,noreferrer');
-    }
-
     function openInspectModal(wingId) {
       const wing = WINGS.find((w) => w.id === wingId);
       if (!wing) return;
@@ -4003,4 +3825,3 @@
   </script>
 </body>
 </html>
-
